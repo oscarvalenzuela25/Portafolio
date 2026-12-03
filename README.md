@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://portafolio-six-smoky.vercel.app/">Explorar el portafolio</a></strong>
+  <strong><a href="https://portafolio-928.pages.dev/">Explorar el portafolio</a></strong>
   · <a href="#proyectos-destacados">Proyectos destacados</a>
   · <a href="#desarrollo-local">Desarrollo local</a>
 </p>
@@ -42,9 +42,9 @@ Modela bases de datos con un editor visual de diagramas entidad-relación y expo
 
 ## Retos de Frontend Mentor
 
-- [Dashboard de redes sociales](https://portafolio-six-smoky.vercel.app/12-social-media-dashboard-with-theme-switcher) con cambio de tema.
-- [Formulario de registro](https://portafolio-six-smoky.vercel.app/6-intro-component-with-sign-up-form) con validación de campos.
-- [Componente de valoración](https://portafolio-six-smoky.vercel.app/16-star-rating-component) con selección de una a cinco estrellas.
+- [Dashboard de redes sociales](https://portafolio-928.pages.dev/12-social-media-dashboard-with-theme-switcher) con cambio de tema.
+- [Formulario de registro](https://portafolio-928.pages.dev/6-intro-component-with-sign-up-form) con validación de campos.
+- [Componente de valoración](https://portafolio-928.pages.dev/16-star-rating-component) con selección de una a cinco estrellas.
 
 ## Desarrollo local
 
@@ -64,6 +64,10 @@ El sitio se abre en [localhost:4321](http://localhost:4321). El catálogo lee un
 | `npm run lint`    | Analiza el código con ESLint.                                      |
 | `npm run build`   | Ejecuta `astro check` y genera el sitio estático en `dist/`.       |
 | `npm run preview` | Sirve el sitio generado para revisarlo en local después del build. |
+
+## Publicación
+
+Cloudflare Pages compila el repositorio con `npm run build` y publica `dist/`. Los cambios que llegan a `main` se despliegan en producción. Los pushes a otras ramas generan vistas previas.
 
 ## Estructura del proyecto
 
