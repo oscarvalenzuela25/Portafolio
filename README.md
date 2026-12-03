@@ -20,9 +20,13 @@
 
 ---
 
-El catálogo reúne **16 demos de Frontend Mentor y 4 proyectos independientes**. Puedes buscar por nombre, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
+El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
 
 ## Proyectos destacados
+
+### Nodia
+
+Gestiona negocios, finanzas personales y reservas. [Explorar el modo demo sin iniciar sesión](https://nodia-1ge.pages.dev/) · [Código de Nodia](https://github.com/oscarvalenzuela25/Nodia).
 
 ### Nodia-DB
 
