@@ -226,6 +226,7 @@
     "id": 21,
     "title": "21° Nodia · Plataforma de gestión",
     "description": "Gestiona negocios, finanzas personales y reservas. Explora el modo demo sin iniciar sesión.",
+    "status": "Nuevo",
     "frontend": ["REACTJS", "MATERIALUI", "TYPESCRIPT"],
     "backend": ["NODEJS", "TYPESCRIPT"],
     "url": "https://nodia-1ge.pages.dev/",
