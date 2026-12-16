@@ -38,7 +38,7 @@ Editor visual de diagramas entidad-relación del monorepo de Nodia. Usa React, T
 | -------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Products**               | Explorar un blog reutilizable con demos temáticas y contenido gestionado en Strapi. | [Ver Products](https://products-blog-client.vercel.app/) · [Código de Products](https://github.com/oscarvalenzuela25/Products)                                   |
 | **Task Board App**         | Organizar tareas en un tablero que guarda los datos localmente con IndexedDB.       | [Abrir Task Board](https://task-board-app.pages.dev/) · [Código de Task Board](https://github.com/oscarvalenzuela25/Task-Board-App)                              |
-| **Password Generator App** | Generar contraseñas desde el navegador.                                             | [Abrir el generador](https://password-generator-app-five-beta.vercel.app/) · [Código del generador](https://github.com/oscarvalenzuela25/Password-Generator-App) |
+| **Password Generator App** | Generar contraseñas desde el navegador.                                             | [Abrir el generador](https://password-generator-app-9fq.pages.dev/) · [Código del generador](https://github.com/oscarvalenzuela25/Password-Generator-App) |
 
 ## Retos de Frontend Mentor
 
