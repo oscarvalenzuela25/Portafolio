@@ -20,7 +20,7 @@
 
 ---
 
-El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, descripción o tecnología, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
+La portada presenta los casos de Nodia y Nodia DB. El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, descripción o tecnología, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
 
 ## Proyectos destacados
 
@@ -94,7 +94,7 @@ Check y el parser de ESLint. Sus rangos de peer aún excluyen TypeScript 7.
 | Ruta                                               | Contenido                                                                                                 |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [`src/pages/`](./src/pages/)                       | Portada y rutas públicas de las demos.                                                                    |
-| [`src/modules/Projects/`](./src/modules/Projects/) | Catálogo en React, con TanStack Query para gestionar los resultados y Zustand para persistir los filtros. |
+| [`src/modules/Projects/`](./src/modules/Projects/) | Catálogo en React con filtrado local y persistencia de preferencias mediante Zustand. |
 | [`src/landing-projects/`](./src/landing-projects/) | Implementación y estilos de cada reto.                                                                    |
 | [`src/db/projects.json`](./src/db/projects.json)   | Datos, tecnologías y enlaces de los proyectos.                                                            |
 
