@@ -7,6 +7,10 @@ updates:
       day: monday
       time: '09:00'
       timezone: America/Santiago
+    ignore:
+      # Astro Check and typescript-eslint currently require TypeScript 6 or earlier.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       compatible-versions:
         update-types: [minor, patch]
