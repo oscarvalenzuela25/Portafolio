@@ -60,7 +60,7 @@ incompatibles. Evita actualizar dependencias por efecto secundario de otra tarea
 
 El flujo principal de datos es:
 
-`projects.json -> filterData -> fetchProjects -> React Query -> useProjects -> UI`
+`projects.json y filtros de Zustand -> filterData -> useProjects -> UI`
 
 Al añadir una demo local, mantén sincronizados como mínimo:
 

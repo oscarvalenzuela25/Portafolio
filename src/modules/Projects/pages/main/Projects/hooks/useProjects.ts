@@ -1,62 +1,46 @@
-import { useState } from 'react';
-import useFetchProjects from '../../infrastructure/hooks/useFetchProjects';
+import { useCallback, useState } from 'react';
 import useProjectsStore from '@stores/projectsStore';
+import { filterData } from '@utils/filterData';
+
+const scrollToCatalog = () => {
+  document.getElementById('catalogo')?.scrollIntoView({ block: 'start' });
+};
 
 const useProjects = () => {
   const searchFilter = useProjectsStore(state => state.searchFilter);
   const frontendFilter = useProjectsStore(state => state.frontendFilter);
   const backendFilter = useProjectsStore(state => state.backendFilter);
-  const getTechnologiesSelected = useProjectsStore(state => state.getTechnologiesSelected);
-
-  const [currentPage, setCurrentPage] = useState(1);
+  const [page, setPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(6);
 
-  const {
-    fetchProjectsIsLoading,
-    fetchProjectsIsError,
-    fetchProjectsData = [],
-  } = useFetchProjects({
-    searchFilter,
-    frontendFilter,
-    backendFilter,
-  });
-
-  const fetchProjectsIsEmpty = !fetchProjectsData.length;
-
-  const technologiesSelected = getTechnologiesSelected();
-
-  const totalItems = fetchProjectsData.length;
+  const projects = filterData({ searchFilter, frontendFilter, backendFilter });
+  const totalItems = projects.length;
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(totalItems / itemsPerPage)));
   const itemOffset = (currentPage - 1) * itemsPerPage;
-  const endOffset = itemOffset + itemsPerPage;
-  const currentItems = fetchProjectsData?.slice(itemOffset, endOffset);
+  const currentItems = projects.slice(itemOffset, itemOffset + itemsPerPage);
+  const labels = new Set([...frontendFilter, ...backendFilter].map(technology => technology.label));
+  const filterSummary = [searchFilter.trim(), ...labels].filter(Boolean);
 
-  const handleTopScreen = () => {
-    window.scroll(0, 130);
-  };
+  const resetPage = useCallback(() => setPage(1), []);
 
   const handleChangePage = (pageSelected: number) => {
-    setCurrentPage(pageSelected);
-    handleTopScreen();
+    setPage(pageSelected);
+    scrollToCatalog();
   };
 
   const handleChangeItemsPerPage = (itemsPerPageSelected: number) => {
-    setCurrentPage(1);
     setItemsPerPage(itemsPerPageSelected);
-    handleTopScreen();
+    resetPage();
+    scrollToCatalog();
   };
 
   return {
-    fetchProjectsIsLoading,
-    fetchProjectsIsError,
-    fetchProjectsData,
-    fetchProjectsIsEmpty,
-    technologiesSelected,
-
-    // Pagination
+    filterSummary,
     totalItems,
     currentPage,
     currentItems,
     itemsPerPage,
+    resetPage,
     handleChangePage,
     handleChangeItemsPerPage,
   };

@@ -1,113 +1,57 @@
-.title {
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  font-weight: 800;
+.catalog-results {
+  min-height: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.8rem;
+  margin: 1.2rem 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.catalog-results strong {
   color: var(--foreground);
-  margin-top: 24px;
-  margin-bottom: 80px;
-  text-align: center;
-  font-family: var(--font-sans);
-  letter-spacing: -0.065em;
-  line-height: 0.95;
-  text-shadow: 0 12px 40px rgb(148 90 242 / 25%);
-
-  @media (width <= 767px) {
-    font-size: clamp(2.5rem, 14vw, 4rem);
-  }
+  font-weight: 700;
 }
 
-.row {
-  display: flex;
+.catalog-results span {
+  overflow-wrap: anywhere;
 }
 
-.column {
-  display: flex;
-  flex-direction: column;
-}
-
-.container {
-  display: flex;
-  flex-direction: row;
-  gap: 40px;
-
-  @media screen and (768px <= width <= 1024px) {
-    flex-direction: column;
-  }
-  @media screen and (width <= 767px) {
-    flex-direction: column;
-    gap: 24px;
-  }
-}
-
-.container__filter-container {
-  width: 100%;
-  @media screen and (width >= 1440px) {
-    width: calc(100% / 12 * 3 - 20px);
-  }
-  @media screen and (1025px <= width <= 1439px) {
-    width: calc(100% / 12 * 3 - 20px);
-  }
-}
-
-.container__result-container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  @media screen and (width >= 1440px) {
-    width: calc(100% / 12 * 9 - 20px);
-  }
-  @media screen and (1025px <= width <= 1439px) {
-    width: calc(100% / 12 * 9 - 20px);
-  }
-}
-
-.search-badge-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px 0;
-}
-
-.card-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.7rem);
   padding: 0;
-  margin: 0;
+  margin: 0 0 1.75rem;
   list-style: none;
+}
 
-  @media screen and (width <= 767px) {
-    gap: 24px;
+.catalog-empty {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px dashed var(--input);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.catalog-empty h3,
+.catalog-empty p {
+  margin: 0;
+}
+
+.catalog-empty p {
+  margin-top: 0.4rem;
+  color: var(--muted-foreground);
+}
+
+@media (width < 950px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.paginator-container {
-  width: calc(100% - 40px);
-  padding: 0 20px;
-  display: flex;
-  justify-content: center;
-  margin: 80px 0 0 0;
-}
-
-.card-grid {
-  @media screen and (width >= 1440px) {
-    width: calc(100% / 12 * 4 - (40px * (12 / 4 - 1)) / (12 / 4));
-  }
-  @media screen and (1025px <= width <= 1439px) {
-    width: calc(100% / 12 * 4 - (40px * (12 / 4 - 1)) / (12 / 4));
-  }
-  @media screen and (768px <= width <= 1024px) {
-    width: calc(100% / 12 * 4 - (40px * (12 / 4 - 1)) / (12 / 4));
-  }
-  @media screen and (515px <= width <= 767px) {
-    width: calc(100% / 12 * 6 - (24px * (12 / 6 - 1)) / (12 / 6));
-  }
-  @media screen and (375px <= width <= 514px) {
-    width: calc(100% / 12 * 12);
-  }
-  @media screen and (320px <= width <= 374px) {
-    width: calc(100% / 12 * 12);
-  }
-  @media screen and (width <= 319px) {
-    width: calc(100% / 12 * 12);
+@media (width < 600px) {
+  .catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

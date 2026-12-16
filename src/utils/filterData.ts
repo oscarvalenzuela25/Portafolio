@@ -1,4 +1,5 @@
 import projects from '@db/projects.json';
+import { getTechnologyInfo } from './technologies';
 import type { Project, TechnologiesFilter } from './types';
 
 type Args = {
@@ -7,21 +8,22 @@ type Args = {
   backendFilter: TechnologiesFilter[];
 };
 
+const normalize = (text: string) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 export function filterData({ searchFilter, frontendFilter, backendFilter }: Args): Project[] {
-  const data: Project[] = [...projects];
-  const normalizedSearch = searchFilter.trim().toLowerCase();
-  const frontendKeys = frontendFilter.map(f => f.key);
-  const backendKeys = backendFilter.map(f => f.key);
+  const terms = normalize(searchFilter.trim()).split(/\s+/).filter(Boolean);
 
-  return data
+  return projects
     .filter(project => {
-      const titleMatch = project.title.toLowerCase().includes(normalizedSearch);
+      const stack = [...project.frontend, ...project.backend].map(key => getTechnologyInfo(key).label);
+      const text = normalize([project.title, project.description, ...stack].join(' '));
 
-      const frontendMatch = frontendKeys.every(key => project.frontend.includes(key));
-
-      const backendMatch = backendKeys.every(key => project.backend.includes(key));
-
-      return titleMatch && frontendMatch && backendMatch;
+      return (
+        terms.every(term => text.includes(term)) &&
+        frontendFilter.every(({ key }) => project.frontend.includes(key)) &&
+        backendFilter.every(({ key }) => project.backend.includes(key))
+      );
     })
     .reverse();
 }

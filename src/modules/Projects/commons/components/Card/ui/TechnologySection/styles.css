@@ -1,36 +1,37 @@
-@import '/src/styles/variables.css';
-
-.card-title-technology {
-  margin: 0;
-  color: var(--muted-foreground);
-  font-size: var(--desktop-bodySmall-font-size);
-  font-weight: var(--desktop-bodySmall-font-weight);
-}
-
-.card-container-technologies {
+.catalog-card-tech {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
 }
 
 .technology-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  padding: 4px 8px;
-  color: var(--secondary-foreground);
-  font-size: var(--desktop-tiny-font-size);
+  gap: 0.35rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.65rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.32rem;
+  background: var(--card);
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--technology-color) 42%, var(--border));
+  background: color-mix(in srgb, var(--technology-color) 16%, var(--card));
+  color: color-mix(in srgb, var(--technology-color) 40%, var(--foreground));
+  font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1;
-  background-color: color-mix(in srgb, var(--secondary) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
-  border-radius: 8px;
+  line-height: 1.2;
 }
 
-.technology-badge__icon {
-  display: block;
-  flex: 0 0 auto;
-  border-radius: 5px;
+.technology-badge img {
+  flex: none;
+  object-fit: contain;
+}
+
+.technology-badge span {
+  overflow-wrap: anywhere;
 }
