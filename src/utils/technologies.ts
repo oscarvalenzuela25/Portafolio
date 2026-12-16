@@ -11,6 +11,7 @@ export const technologies: TechnologiesFilter[] = [
     icon: 'js',
   },
   { key: 'REACTJS', label: 'React', color: '#16A5E1', type: ['FRONTEND'], icon: 'react' },
+  { key: 'VITE', label: 'Vite', color: '#6573d8', type: ['FRONTEND'] },
   { key: 'ASTRO', label: 'Astro', color: '#FF5D01', type: ['FRONTEND'], icon: 'astro' },
   { key: 'NEXTJS', label: 'NextJS', color: '#fff', type: ['FRONTEND'], icon: 'nextjs' },
   {
@@ -42,6 +43,9 @@ export const technologies: TechnologiesFilter[] = [
     type: ['FRONTEND'],
     icon: 'graphql',
   },
+  { key: 'NESTJS', label: 'NestJS', color: '#e0234e', type: ['BACKEND'] },
+  { key: 'POSTGRESQL', label: 'PostgreSQL', color: '#336791', type: ['BD', 'BACKEND'] },
+  { key: 'PYTHON', label: 'Python', color: '#3776ab', type: ['BACKEND'] },
   { key: 'NODEJS', label: 'Node.js', color: '#6BA260', type: ['BACKEND'], icon: 'nodejs' },
   {
     key: 'STRAPI',

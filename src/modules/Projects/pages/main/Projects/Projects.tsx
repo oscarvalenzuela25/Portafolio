@@ -1,70 +1,53 @@
-import SearchBadge from '../../../commons/components/SearchBadge';
 import Card from '../../../commons/components/Card';
 import Filter from '../../../commons/components/Filter';
-import Spacer from '@components/Spacer';
-import useProjects from './hooks/useProjects';
-import CardSectionSkeleton from '../../../commons/components/CardSectionSkeleton';
 import Pagination from '../../../commons/components/Pagination';
+import useProjects from './hooks/useProjects';
 import './styles.css';
 
 const Projects = () => {
   const {
-    fetchProjectsIsLoading,
-    fetchProjectsIsError,
-    fetchProjectsIsEmpty,
-    technologiesSelected,
-
-    // Pagination
+    filterSummary,
     totalItems,
     currentPage,
     currentItems,
     itemsPerPage,
+    resetPage,
     handleChangePage,
     handleChangeItemsPerPage,
   } = useProjects();
 
   return (
-    <div className="column">
-      <h1 className="title">Proyectos</h1>
-      <div className="container">
-        <div className="container__filter-container">
-          <Filter fetchProjectsIsLoading={fetchProjectsIsLoading} />
-        </div>
-        <div className="container__result-container">
-          <div className="search-badge-container">
-            {technologiesSelected.map(({ key, label }) => (
-              <SearchBadge key={key} text={label} />
+    <>
+      <Filter onApply={resetPage} />
+      <p className="catalog-results" role="status">
+        <strong>{totalItems === 1 ? '1 proyecto' : `${totalItems} proyectos`}</strong>
+        {filterSummary.length > 0 && <span>{filterSummary.join(' · ')}</span>}
+      </p>
+
+      {totalItems > 0 ? (
+        <>
+          <ul className="catalog-grid" aria-label="Listado de proyectos">
+            {currentItems.map(project => (
+              <li key={project.id}>
+                <Card project={project} />
+              </li>
             ))}
-          </div>
-
-          <Spacer height={technologiesSelected.length !== 0 ? 24 : 0} />
-
-          <CardSectionSkeleton
-            isLoading={fetchProjectsIsLoading}
-            isError={fetchProjectsIsError}
-            isEmpty={fetchProjectsIsEmpty}
-          >
-            <ul className="card-container" aria-label="Listado de proyectos">
-              {currentItems.map(project => (
-                <li className="card-grid" key={project.id}>
-                  <Card project={project} />
-                </li>
-              ))}
-            </ul>
-
-            <div className="paginator-container">
-              <Pagination
-                currentPage={currentPage}
-                totalItems={totalItems}
-                itemsPerPage={itemsPerPage}
-                handleChangePage={handleChangePage}
-                handleChangeItemsPerPage={handleChangeItemsPerPage}
-              />
-            </div>
-          </CardSectionSkeleton>
+          </ul>
+          <Pagination
+            currentPage={currentPage}
+            totalItems={totalItems}
+            itemsPerPage={itemsPerPage}
+            handleChangePage={handleChangePage}
+            handleChangeItemsPerPage={handleChangeItemsPerPage}
+          />
+        </>
+      ) : (
+        <div className="catalog-empty">
+          <h3>No encontramos proyectos</h3>
+          <p>Prueba con otra búsqueda o quita algún filtro de tecnología.</p>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };
 

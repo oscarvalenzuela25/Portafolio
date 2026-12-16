@@ -2,17 +2,82 @@
 import Footer from 'src/modules/Projects/commons/components/Footer';
 import Projects from 'src/modules/Projects/pages/main';
 import Layout from '@layouts/Layout.astro';
+import projects from '@db/projects.json';
 import '@styles/home.css';
+
+const featured = [
+  { id: 21, name: 'Nodia', category: 'Suite de gestión e IA', action: 'Explorar Nodia' },
+  { id: 20, name: 'Nodia DB', category: 'Modelado de datos', action: 'Abrir el editor' },
+].flatMap(feature => {
+  const project = projects.find(item => item.id === feature.id);
+  return project ? [{ ...feature, project }] : [];
+});
 ---
 
 <Layout
-  title="Portafolio de Oscar Valenzuela"
-  description="Explora aplicaciones web, herramientas interactivas y retos de Frontend Mentor de Oscar Valenzuela."
+  title="Oscar Valenzuela · Portafolio de software"
+  description="Explora Nodia con NodiaAI, el editor visual Nodia DB y más proyectos web de Oscar Valenzuela."
 >
-  <main class="root-container">
-    <div class="grid-container">
-      <Projects client:only="react" />
-    </div>
-    <Footer client:visible />
-  </main>
+  <div class="root-container">
+    <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+    <header class="portfolio-header">
+      <div class="portfolio-shell portfolio-nav">
+        <a class="portfolio-brand" href="/" aria-label="Inicio de Oscar Valenzuela">
+          <span class="portfolio-monogram" aria-hidden="true">OV</span>
+          <span>Oscar Valenzuela</span>
+        </a>
+        <nav aria-label="Portafolio">
+          <a href="#catalogo">Proyectos</a>
+          <a href="https://github.com/oscarvalenzuela25" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="portfolio-shell">
+      <section class="portfolio-intro" aria-labelledby="portfolio-title">
+        <h1 id="portfolio-title">Software que<br class="intro-break" /> <em>se puede probar.</em></h1>
+        <div class="intro-side">
+          <p>Aplicaciones web, herramientas para trabajar y experimentos de interfaz.</p>
+          <a class="portfolio-cta" href="#catalogo">Explorar proyectos <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="showcase" aria-labelledby="showcase-title">
+        <h2 class="section-title" id="showcase-title">Proyectos destacados</h2>
+        <div class="showcase-grid">
+          {featured.map(({ id, name, category, action, project }) => (
+            <article class:list={['showcase-card', id === 20 && 'showcase-card-db']}>
+              <a class="showcase-media" href={project.url} aria-label={action}>
+                <img
+                  src={project.image}
+                  alt={id === 20 ? 'Editor de Nodia DB con un esquema de proyectos y tareas de ejemplo' : 'Panel del modo demo de Nodia'}
+                  width="1280"
+                  height="800"
+                  loading={id === 20 ? 'lazy' : 'eager'}
+                  decoding="async"
+                  fetchpriority={id === 21 ? 'high' : 'auto'}
+                />
+              </a>
+              <div class="showcase-body">
+                <p class="showcase-category">{category}</p>
+                <h3>{name}</h3>
+                <p class="showcase-description">{project.description}</p>
+                <div class="showcase-actions">
+                  <a class="project-action" href={project.url}>{action} <span aria-hidden="true">↗</span></a>
+                  {project.urlRepository && <a class="project-source" href={project.urlRepository}>Ver código <span aria-hidden="true">↗</span></a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="portfolio-catalog" id="catalogo" aria-labelledby="catalogo-title">
+        <h2 class="section-title" id="catalogo-title">Todos los proyectos</h2>
+        <Projects client:only="react" />
+        <noscript><p>Activa JavaScript para filtrar el catálogo. Los proyectos destacados están disponibles arriba.</p></noscript>
+      </section>
+    </main>
+    <Footer />
+  </div>
 </Layout>

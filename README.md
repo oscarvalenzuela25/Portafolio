@@ -20,19 +20,19 @@
 
 ---
 
-El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
+El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, descripción o tecnología, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
 
 ## Proyectos destacados
 
 ### Nodia
 
-Gestiona negocios, finanzas personales y reservas. [Explorar el modo demo sin iniciar sesión](https://nodia-1ge.pages.dev/) · [Código de Nodia](https://github.com/oscarvalenzuela25/Nodia).
+Gestiona negocios, finanzas y reservas. NodiaAI integra GPT y Gemini en el harness de Nodia. Conecta una sesión del proveedor en modo Agentic o configura una API key. [Abrir Nodia](https://nodia-tools.cv/) · [Código de Nodia](https://github.com/oscarvalenzuela25/Nodia).
 
-### Nodia-DB
+### Nodia DB
 
-Modela bases de datos con un editor visual de diagramas entidad-relación y exporta el esquema a SQL sin crear una cuenta. [Abrir Nodia-DB](https://nodia-db.pages.dev/)
+Editor visual de diagramas entidad-relación del monorepo de Nodia. Usa React, TypeScript, Vite, Material UI y Zustand. Guarda los diagramas en el navegador y exporta el esquema a SQL. [Abrir Nodia DB](https://db.nodia-tools.cv/) · [Código del editor](https://github.com/oscarvalenzuela25/Nodia/tree/development/nodia-db).
 
-![Editor de Nodia-DB con un esquema bancario que conecta cuentas, clientes y transacciones.](./public/nodia-db.png)
+![Editor de Nodia DB con un esquema de ejemplo de proyectos, tareas e integrantes.](./public/nodia-db-editor.jpg)
 
 | Proyecto                   | Qué puedes hacer                                                                    | Enlaces                                                                                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
