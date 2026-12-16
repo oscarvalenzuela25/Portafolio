@@ -1,98 +1,58 @@
-import { type FC } from 'react';
-import Button from '@components/Button';
-import TechnologySection from './ui/TechnologySection';
-import DesktopIcon from '@icons/DesktopIcon';
-import MobileIcon from '@icons/MobileIcon';
 import type { Project } from '@utils/types';
-import useCard from './hooks/useCard';
+import TechnologySection from './ui/TechnologySection/TechnologySection';
 import './styles.css';
 
-type Props = {
-  project: Project;
-};
-
-const Card: FC<Props> = ({ project }) => {
-  const {
-    title,
-    description,
-    status,
-    frontend,
-    backend,
-    url,
-    externalLink,
-    urlRepository,
-    image,
-    platform,
-  } = project;
-  const { isImageLoaded, handleImageLoad, platformLabel } = useCard(platform);
+const Card = ({ project }: { project: Project }) => {
+  const { title, description, frontend, backend, url, externalLink, urlRepository, image } = project;
+  const name = title.replace(/^\d+°\s*/, '');
+  const technologies = [...new Set([...frontend, ...backend])];
 
   return (
-    <article className="container-card">
-      <div className="card-media">
-        {!isImageLoaded && (
-          <div className="container-img-skeleton">
-            <div className="img-skeleton" />
-          </div>
-        )}
+    <article className="catalog-card">
+      <a
+        className="catalog-card-media"
+        href={url}
+        aria-label={`Abrir ${name}`}
+        target={externalLink ? '_blank' : undefined}
+        rel={externalLink ? 'noreferrer' : undefined}
+      >
+        <span className="catalog-image-fallback" aria-hidden="true">{name}</span>
         <img
-          className="card-image"
           src={image}
-          alt={`Vista previa del proyecto ${title}`}
-          onLoad={handleImageLoad}
+          alt=""
+          width="640"
+          height="400"
+          loading="lazy"
           decoding="async"
-          style={{ display: isImageLoaded ? 'block' : 'none' }}
+          onError={event => { event.currentTarget.hidden = true; }}
         />
-        {status && <span className="card-status">{status}</span>}
-      </div>
-      <div className="card-body">
-        <h2 className="card-title">{title}</h2>
-        {description && <p className="card-description">{description}</p>}
-        {urlRepository ? (
+      </a>
+      <div className="catalog-card-body">
+        <h3>{name}</h3>
+        {description && <p>{description}</p>}
+        <TechnologySection technologies={technologies} />
+        <div className="catalog-card-actions">
           <a
-            className="card-title-repository"
-            target="_blank"
-            href={urlRepository}
-            rel="noreferrer"
+            className="project-action"
+            href={url}
+            aria-label={`Abrir proyecto ${name}`}
+            target={externalLink ? '_blank' : undefined}
+            rel={externalLink ? 'noreferrer' : undefined}
           >
-            Link al repositorio
+            Abrir proyecto <span aria-hidden="true">↗</span>
           </a>
-        ) : (
-          <span className="card-repository-private" title="Código fuente en repositorio privado">
-            <svg
-              aria-hidden="true"
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          {urlRepository && (
+            <a
+              className="project-source"
+              href={urlRepository}
+              aria-label={`Ver código de ${name}`}
+              target="_blank"
+              rel="noreferrer"
             >
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-            Repositorio privado
-          </span>
-        )}
-
-        <div className="card-platform-section" role="img" aria-label={platformLabel}>
-          {platform.map(item => {
-            const icon =
-              item === 'desktop' ? (
-                <DesktopIcon key={item} color="primaryText" />
-              ) : (
-                <MobileIcon key={item} color="primaryText" />
-              );
-            return icon;
-          })}
+              Código <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
-
-        <TechnologySection title="Frontend" technologies={frontend} mb={16} mt={16} />
-        <TechnologySection title="Backend" technologies={backend} mb={24} />
-        <Button href={url} externalLink={externalLink} width="100%">
-          Ir al Demo
-        </Button>
       </div>
     </article>
   );

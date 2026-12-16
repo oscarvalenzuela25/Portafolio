@@ -1,0 +1,11 @@
+Devicon v2.18.0
+https://github.com/devicons/devicon/tree/v2.18.0
+The Astro mark uses its light variant colors. The Zustand mark ships as a 48 px WebP.
+
+Bootstrap Icons v1.13.2
+https://github.com/twbs/icons/blob/v1.13.2/icons/database.svg
+The database icon represents IndexedDB and uses the chip palette.
+
+Simple Icons
+https://simpleicons.org/?q=strapi
+The Strapi icon uses the chip palette.

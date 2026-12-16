@@ -25,5 +25,12 @@ export default [
       'react-hooks/exhaustive-deps': 'off',
     },
   },
+  {
+    files: ['**/*.astro'],
+    rules: {
+      // Astro renders template lists without React reconciliation.
+      '@eslint-react/no-missing-key': 'off',
+    },
+  },
   prettier,
 ];

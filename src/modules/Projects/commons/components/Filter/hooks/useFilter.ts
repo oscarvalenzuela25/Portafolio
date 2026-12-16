@@ -1,206 +1,98 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  type BackendFilterType,
-  type FilterParams,
-  type FrontendFilterType,
-  type TechnologiesFilter,
-  type UpdateFiltersParams,
-} from '@utils/types';
+import { useEffect, useState } from 'react';
 import { getTechnologiesByType } from '@utils/technologies';
+import type { TechnologiesFilter } from '@utils/types';
 import useProjectsStore from '@stores/projectsStore';
 
-const getFilterParamsFromURL = (): FilterParams => {
+const frontendOptions = getTechnologiesByType('FRONTEND');
+const backendOptions = getTechnologiesByType('BACKEND');
+
+type Selection = {
+  searchFilter: string;
+  frontendFilter: TechnologiesFilter[];
+  backendFilter: TechnologiesFilter[];
+};
+
+const emptySelection: Selection = { searchFilter: '', frontendFilter: [], backendFilter: [] };
+
+const readSelection = (fallback: Selection) => {
   const params = new URLSearchParams(window.location.search);
+  const hasFilters = ['search', 'frontendSearch', 'backendSearch'].some(key => params.has(key));
+  if (!hasFilters) {
+    return fallback;
+  }
 
-  const searchFilterParams = params.get('search') || '';
-  const rawFrontend = params.get('frontendSearch') || '';
-  const rawBackend = params.get('backendSearch') || '';
-
-  const frontendKeys = rawFrontend.split(',').filter(Boolean);
-  const backendKeys = rawBackend.split(',').filter(Boolean);
-
-  const validFrontend = getTechnologiesByType('FRONTEND');
-  const validBackend = getTechnologiesByType('BACKEND');
-
-  const frontendFilterParams = validFrontend.filter(tech => frontendKeys.includes(tech?.key));
-  const backendFilterParams = validBackend.filter(tech => backendKeys.includes(tech?.key));
+  const frontendKeys = (params.get('frontendSearch') ?? '').split(',');
+  const backendKeys = (params.get('backendSearch') ?? '').split(',');
 
   return {
-    searchFilterParams,
-    frontendFilterParams,
-    backendFilterParams,
+    searchFilter: params.get('search') ?? '',
+    frontendFilter: frontendOptions.filter(({ key }) => frontendKeys.includes(key)),
+    backendFilter: backendOptions.filter(({ key }) => backendKeys.includes(key)),
   };
 };
 
-const useFilter = () => {
-  const [showFilters, setShowFilters] = useState(false);
-  const [initialFilters] = useState(getFilterParamsFromURL);
-  const { searchFilterParams, frontendFilterParams, backendFilterParams } = initialFilters;
-  const [searchTempFilter, setSearchTempFilter] = useState(searchFilterParams);
-  const [frontendTempFilterSelected, setFrontendTempFilterSelected] = useState(frontendFilterParams);
-  const [backendTempFilterSelected, setBackendTempFilterSelected] = useState(backendFilterParams);
-
-  const setSearchFilter = useProjectsStore(state => state.setSearchFilter);
-  const setFrontendFilter = useProjectsStore(state => state.setFrontendFilter);
-  const setBackendFilter = useProjectsStore(state => state.setBackendFilter);
-  const resetFilters = useProjectsStore(state => state.resetFilters);
+const useFilter = (onApply: () => void) => {
+  const [initial] = useState(() => {
+    const { searchFilter, frontendFilter, backendFilter } = useProjectsStore.getState();
+    return readSelection({ searchFilter, frontendFilter, backendFilter });
+  });
+  const [draft, setDraft] = useState(initial);
 
   useEffect(() => {
-    setSearchFilter(searchFilterParams);
-    setFrontendFilter(frontendFilterParams);
-    setBackendFilter(backendFilterParams);
-  }, [
-    searchFilterParams,
-    frontendFilterParams,
-    backendFilterParams,
-    setSearchFilter,
-    setFrontendFilter,
-    setBackendFilter,
-  ]);
+    useProjectsStore.setState(initial);
 
-  const handleToggleFilters = useCallback(() => {
-    setShowFilters(prevState => !prevState);
-  }, [setShowFilters]);
+    const restoreFromHistory = () => {
+      const selection = readSelection(emptySelection);
+      setDraft(selection);
+      useProjectsStore.setState(selection);
+      onApply();
+    };
 
-  const frontendOptions = useMemo(() => {
-    const frontendTechnologies = getTechnologiesByType('FRONTEND');
-    const frontendOptions: TechnologiesFilter[] = [];
-    frontendTechnologies.forEach(frontendTechnology => {
-      const frontendSearched = frontendTempFilterSelected.some(
-        ({ key }) => key === frontendTechnology.key
-      );
-      if (!frontendSearched) {
-        frontendOptions.push(frontendTechnology);
-      }
-    });
+    window.addEventListener('popstate', restoreFromHistory);
+    return () => window.removeEventListener('popstate', restoreFromHistory);
+  }, [initial, onApply]);
 
-    return frontendOptions;
-  }, [frontendTempFilterSelected]);
-
-  const backendOptions = useMemo(() => {
-    const backendTechnologies = getTechnologiesByType('BACKEND');
-    const backendOptions: TechnologiesFilter[] = [];
-    backendTechnologies.forEach(backendTechnology => {
-      const backendSearched = backendTempFilterSelected.some(
-        ({ key }) => key === backendTechnology.key
-      );
-      if (!backendSearched) {
-        backendOptions.push(backendTechnology);
-      }
-    });
-
-    return backendOptions;
-  }, [backendTempFilterSelected]);
-
-  const handleSetSearchTempFilter = (searchValue: string) => {
-    setSearchTempFilter(searchValue);
-  };
-
-  const handleSetTechnologyTempSelected = (
-    newTechnology: TechnologiesFilter,
-    type: FrontendFilterType | BackendFilterType
-  ) => {
-    if (type === 'FRONTEND') {
-      setFrontendTempFilterSelected(prevState => [...prevState, newTechnology]);
-    }
-
-    if (type === 'BACKEND') {
-      setBackendTempFilterSelected(prevState => [...prevState, newTechnology]);
-    }
-  };
-
-  const handleRemoveTechnologyTempSelected = (
-    technology: TechnologiesFilter,
-    type: FrontendFilterType | BackendFilterType
-  ) => {
-    if (type === 'FRONTEND') {
-      setFrontendTempFilterSelected(prevState =>
-        prevState.filter(({ key }) => key !== technology.key)
-      );
-    }
-
-    if (type === 'BACKEND') {
-      setBackendTempFilterSelected(prevState =>
-        prevState.filter(({ key }) => key !== technology.key)
-      );
-    }
-  };
-
-  const handleRemoveAllTechnologyTempSelected = (type: FrontendFilterType | BackendFilterType) => {
-    if (type === 'FRONTEND') {
-      setFrontendTempFilterSelected([]);
-    }
-    if (type === 'BACKEND') {
-      setBackendTempFilterSelected([]);
-    }
-  };
-
-  const updateURLWithFilters = ({
-    newSearchFilter = '',
-    newFrontendFilter = [],
-    newBackendFilter = [],
-  }: UpdateFiltersParams) => {
+  const apply = (selection: Selection) => {
+    const search = selection.searchFilter.trim();
     const url = new URL(window.location.href);
-
-    url.searchParams.delete('search');
-    url.searchParams.delete('frontendSearch');
-    url.searchParams.delete('backendSearch');
-
-    if (newSearchFilter.trim() !== '') {
-      url.searchParams.set('search', newSearchFilter.trim());
+    const entries = {
+      search,
+      frontendSearch: selection.frontendFilter.map(({ key }) => key).join(','),
+      backendSearch: selection.backendFilter.map(({ key }) => key).join(','),
+    };
+    for (const [key, value] of Object.entries(entries)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
     }
-
-    if (Array.isArray(newFrontendFilter) && newFrontendFilter.length > 0) {
-      const frontendKeys = newFrontendFilter.map(item => item.key).join(',');
-      url.searchParams.set('frontendSearch', frontendKeys);
-    }
-
-    if (Array.isArray(newBackendFilter) && newBackendFilter.length > 0) {
-      const backendKeys = newBackendFilter.map(item => item.key).join(',');
-      url.searchParams.set('backendSearch', backendKeys);
-    }
-
-    window.history.pushState({}, '', url);
+    if (url.href !== window.location.href) window.history.pushState(null, '', url);
+    useProjectsStore.setState({ ...selection, searchFilter: search });
+    onApply();
   };
 
-  const handleSubmitFilters = () => {
-    setSearchFilter(searchTempFilter);
-    setFrontendFilter(frontendTempFilterSelected);
-    setBackendFilter(backendTempFilterSelected);
-    updateURLWithFilters({
-      newSearchFilter: searchTempFilter,
-      newFrontendFilter: frontendTempFilterSelected,
-      newBackendFilter: backendTempFilterSelected,
-    });
-    setShowFilters(false);
-  };
-
-  const handleClearAllFilters = () => {
-    setFrontendTempFilterSelected([]);
-    setBackendTempFilterSelected([]);
-    setSearchTempFilter('');
-    updateURLWithFilters({
-      newSearchFilter: '',
-      newFrontendFilter: [],
-      newBackendFilter: [],
-    });
-    resetFilters();
+  const setTechnology = (
+    group: 'frontendFilter' | 'backendFilter',
+    technology: TechnologiesFilter,
+    selected: boolean
+  ) => {
+    setDraft(previous => ({
+      ...previous,
+      [group]: selected
+        ? [...previous[group], technology]
+        : previous[group].filter(({ key }) => key !== technology.key),
+    }));
   };
 
   return {
-    showFilters,
-    handleToggleFilters,
-    searchTempFilter,
-    frontendTempFilterSelected,
-    backendTempFilterSelected,
+    draft,
     frontendOptions,
     backendOptions,
-    handleSetSearchTempFilter,
-    handleSetTechnologyTempSelected,
-    handleRemoveTechnologyTempSelected,
-    handleRemoveAllTechnologyTempSelected,
-    handleClearAllFilters,
-    handleSubmitFilters,
+    setTechnology,
+    setSearch: (searchFilter: string) => setDraft(previous => ({ ...previous, searchFilter })),
+    submit: () => apply(draft),
+    clear: () => {
+      setDraft(emptySelection);
+      apply(emptySelection);
+    },
   };
 };
 

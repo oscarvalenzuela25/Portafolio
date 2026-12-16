@@ -1,18 +1,111 @@
 ---
-import Footer from 'src/modules/Projects/commons/components/Footer';
-import Projects from 'src/modules/Projects/pages/main';
 import Layout from '@layouts/Layout.astro';
+import Projects from 'src/modules/Projects/pages/main';
+import projects from '@db/projects.json';
 import '@styles/home.css';
+
+const highlights = [
+  {
+    id: 21,
+    name: 'Nodia',
+    context: 'Plataforma de gestión',
+    imageDescription: 'Panel del modo demo de Nodia',
+    action: 'Explorar Nodia',
+    details: [
+      { label: 'Interfaz', value: 'React, TypeScript y Material UI' },
+      { label: 'Servidores y datos', value: 'NestJS y PostgreSQL' },
+      { label: 'IA', value: 'NodiaAI con GPT y Gemini' },
+    ],
+  },
+  {
+    id: 20,
+    name: 'Nodia DB',
+    context: 'Editor de esquemas',
+    imageDescription: 'Esquema de ejemplo abierto en el editor de Nodia DB',
+    action: 'Abrir Nodia DB',
+    details: [
+      { label: 'Interfaz', value: 'React, TypeScript y Material UI' },
+      { label: 'Estado y compilación', value: 'Zustand y Vite' },
+      { label: 'Almacenamiento', value: 'IndexedDB y archivos locales' },
+    ],
+  },
+].flatMap(highlight => {
+  const project = projects.find(item => item.id === highlight.id);
+  return project ? [{ ...highlight, project }] : [];
+});
 ---
 
 <Layout
-  title="Portafolio de Oscar Valenzuela"
-  description="Explora aplicaciones web, herramientas interactivas y retos de Frontend Mentor de Oscar Valenzuela."
+  title="Oscar Valenzuela · Casos de estudio y proyectos"
+  description="Explora Nodia con NodiaAI, el editor visual Nodia DB y más proyectos web de Oscar Valenzuela."
 >
-  <main class="root-container">
-    <div class="grid-container">
-      <Projects client:only="react" />
-    </div>
-    <Footer client:visible />
-  </main>
+  <div class="portfolio">
+    <a class="portfolio-skip" href="#catalogo">Saltar al catálogo</a>
+    <header class="portfolio-header">
+      <div class="portfolio-shell portfolio-header-inner">
+        <a class="portfolio-wordmark" href="/" aria-label="Inicio de Oscar Valenzuela">Oscar Valenzuela</a>
+        <nav class="portfolio-nav" aria-label="Portafolio">
+          <a href="#casos">Casos</a>
+          <a href="#catalogo">Proyectos</a>
+          <a href="https://github.com/oscarvalenzuela25">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="portfolio-shell">
+      <header class="studies-intro">
+        <h1 id="casos">Casos de estudio</h1>
+        <div>
+          <p>Una plataforma de gestión con IA y un editor visual para diseñar bases de datos.</p>
+          <a class="portfolio-link" href="#catalogo">Todos los proyectos <span aria-hidden="true">↓</span></a>
+        </div>
+      </header>
+
+      {highlights.map(({ id, name, context, imageDescription, action, project, details }) => (
+        <article class:list={['study', id === 20 && 'study-reversed']} aria-labelledby={`study-${id}`}>
+          <div class="study-summary">
+            <p class="study-category">{context}</p>
+            <h2 id={`study-${id}`}>{name}</h2>
+            <p class="study-description">{project.description}</p>
+          </div>
+          <figure class="study-figure">
+            <img
+              src={project.image}
+              alt={imageDescription}
+              width="1280"
+              height="800"
+              loading={id === 20 ? 'lazy' : 'eager'}
+              decoding="async"
+              fetchpriority={id === 21 ? 'high' : 'auto'}
+            />
+            <figcaption>{new URL(project.url).hostname}</figcaption>
+          </figure>
+          <div class="study-meta">
+            <dl>
+              {details.map(({ label, value }) => (
+                <div><dt>{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+            <div class="study-actions">
+              <a class="portfolio-link study-demo" href={project.url}>{action} <span aria-hidden="true">↗</span></a>
+              {project.urlRepository && <a class="portfolio-link" href={project.urlRepository} aria-label={`Ver código de ${name}`}>Ver código <span aria-hidden="true">↗</span></a>}
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <section class="portfolio-catalog studies-catalog" id="catalogo" tabindex="-1" aria-labelledby="studies-catalog">
+        <h2 id="studies-catalog">Todos los proyectos</h2>
+        <Projects client:only="react" />
+        <noscript><p>Activa JavaScript para filtrar el catálogo. Los casos destacados están disponibles arriba.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="portfolio-footer">
+      <div class="portfolio-shell">
+        <span>Oscar Valenzuela</span>
+        <a href="https://www.linkedin.com/in/oscar-valenzuela-rojas-8b54701aa/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </div>
 </Layout>
