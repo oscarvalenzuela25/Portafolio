@@ -1,5 +1,5 @@
 import type { Project } from '@utils/types';
-import { getTechnologyInfo } from '@utils/technologies';
+import TechnologySection from './ui/TechnologySection/TechnologySection';
 import './styles.css';
 
 const Card = ({ project }: { project: Project }) => {
@@ -30,11 +30,7 @@ const Card = ({ project }: { project: Project }) => {
       <div className="catalog-card-body">
         <h3>{name}</h3>
         {description && <p>{description}</p>}
-        <ul className="catalog-card-tech" aria-label="Tecnologías">
-          {technologies.map(key => (
-            <li key={key}>{getTechnologyInfo(key).label}</li>
-          ))}
-        </ul>
+        <TechnologySection technologies={technologies} />
         <div className="catalog-card-actions">
           <a
             className="project-action"
