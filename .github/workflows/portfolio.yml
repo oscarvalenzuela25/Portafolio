@@ -83,8 +83,8 @@ jobs:
           DEPLOYMENT_URL: ${{ steps.publish.outputs.url }}
         run: |
           set -euo pipefail
-          for path in / /16-star-rating-component/; do
+          for file in index.html 16-star-rating-component/index.html; do
             curl --fail --silent --show-error --retry 6 --retry-all-errors --max-time 15 \
-              "${DEPLOYMENT_URL}${path}" --output "$RUNNER_TEMP/portfolio-smoke.html"
-            test -s "$RUNNER_TEMP/portfolio-smoke.html"
+              "${DEPLOYMENT_URL}/${file%index.html}" --output "$RUNNER_TEMP/portfolio-smoke.html"
+            cmp "dist/$file" "$RUNNER_TEMP/portfolio-smoke.html"
           done

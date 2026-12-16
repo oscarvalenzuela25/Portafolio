@@ -72,14 +72,16 @@ de trabajo contra esa rama y promueve versiones revisadas a `master`. Los
 pushes a `master` publican en [portfolio.nodia-tools.cv](https://portfolio.nodia-tools.cv/).
 
 GitHub Actions instala desde el lockfile, ejecuta ESLint, valida el build con
-`astro check` y conserva `dist/` como artefacto. La integración Git de Cloudflare
-Pages publica desde `development` y `master` en el proyecto independiente
-`portafolio` y ejecuta las mismas comprobaciones antes de publicar.
+`astro check` y guarda `dist/` como artefacto. Después, Wrangler sube ese mismo
+artefacto al proyecto independiente `portafolio`. El workflow compara la
+portada y el ejercicio de valoración publicados con sus archivos del artefacto.
 
-El workflow admite subir ese artefacto a Pages con Wrangler. Para activar este
-modo, provisiona `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` para los
-entornos `Preview` y `Production` de GitHub, desactiva los builds automáticos
-de Cloudflare y habilita `PAGES_DIRECT_UPLOAD` en las variables del repositorio.
+La variable `PAGES_DIRECT_UPLOAD` habilita la publicación en los entornos de
+GitHub `Preview` y `Production`. Cada entorno define
+`CLOUDFLARE_ACCOUNT_ID` y el secreto `CLOUDFLARE_API_TOKEN`. Las
+compilaciones por push de la integración Git de Cloudflare se desactivan para
+que cada versión tenga una sola publicación.
+
 Para revertir una publicación, selecciona un despliegue de producción previo en
 Cloudflare Pages y revierte el cambio correspondiente en Git.
 
