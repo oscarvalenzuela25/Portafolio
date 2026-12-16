@@ -7,13 +7,13 @@
 <p align="center">Aplicaciones web, herramientas interactivas y retos de Frontend Mentor.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Astro-5-6C2BD9?style=flat-square&amp;logo=astro&amp;logoColor=white" alt="Astro 5">
-  <img src="https://img.shields.io/badge/React-18-086B8D?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 18">
+  <img src="https://img.shields.io/badge/Astro-6C2BD9?style=flat-square&amp;logo=astro&amp;logoColor=white" alt="Astro">
+  <img src="https://img.shields.io/badge/React-086B8D?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React">
   <img src="https://img.shields.io/badge/TypeScript-28649A?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript">
 </p>
 
 <p align="center">
-  <strong><a href="https://portafolio-928.pages.dev/">Explorar el portafolio</a></strong>
+  <strong><a href="https://portfolio.nodia-tools.cv/">Explorar el portafolio</a></strong>
   · <a href="#proyectos-destacados">Proyectos destacados</a>
   · <a href="#desarrollo-local">Desarrollo local</a>
 </p>
@@ -42,13 +42,13 @@ Modela bases de datos con un editor visual de diagramas entidad-relación y expo
 
 ## Retos de Frontend Mentor
 
-- [Dashboard de redes sociales](https://portafolio-928.pages.dev/12-social-media-dashboard-with-theme-switcher) con cambio de tema.
-- [Formulario de registro](https://portafolio-928.pages.dev/6-intro-component-with-sign-up-form) con validación de campos.
-- [Componente de valoración](https://portafolio-928.pages.dev/16-star-rating-component) con selección de una a cinco estrellas.
+- [Dashboard de redes sociales](https://portfolio.nodia-tools.cv/12-social-media-dashboard-with-theme-switcher/) con cambio de tema.
+- [Formulario de registro](https://portfolio.nodia-tools.cv/6-intro-component-with-sign-up-form/) con validación de campos.
+- [Componente de valoración](https://portfolio.nodia-tools.cv/16-star-rating-component/) con selección de una a cinco estrellas.
 
 ## Desarrollo local
 
-Con **Node.js 22 o posterior** y npm, ejecuta estos comandos desde una terminal.
+Usa la versión **Node.js 24 LTS** de [`.node-version`](.node-version) y npm.
 
 ```sh
 git clone https://github.com/oscarvalenzuela25/Portafolio.git
@@ -67,7 +67,25 @@ El sitio se abre en [localhost:4321](http://localhost:4321). El catálogo lee un
 
 ## Publicación
 
-Cloudflare Pages compila el repositorio con `npm run build` y publica `dist/`. Los cambios que llegan a `main` se despliegan en producción. Los pushes a otras ramas generan vistas previas.
+`development` es la rama predeterminada y publica la vista previa. Abre los PR
+de trabajo contra esa rama y promueve versiones revisadas a `master`. Los
+pushes a `master` publican en [portfolio.nodia-tools.cv](https://portfolio.nodia-tools.cv/).
+
+GitHub Actions instala desde el lockfile, ejecuta ESLint, valida el build con
+`astro check` y conserva `dist/` como artefacto. La integración Git de Cloudflare
+Pages publica desde `development` y `master` en el proyecto independiente
+`portafolio` y ejecuta las mismas comprobaciones antes de publicar.
+
+El workflow admite subir ese artefacto a Pages con Wrangler. Para activar este
+modo, provisiona `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN` para los
+entornos `Preview` y `Production` de GitHub, desactiva los builds automáticos
+de Cloudflare y habilita `PAGES_DIRECT_UPLOAD` en las variables del repositorio.
+Para revertir una publicación, selecciona un despliegue de producción previo en
+Cloudflare Pages y revierte el cambio correspondiente en Git.
+
+Dependabot propone actualizaciones de npm y GitHub Actions los lunes contra
+`development`. TypeScript sigue en la última versión 6 compatible con Astro
+Check y el parser de ESLint. Sus rangos de peer aún excluyen TypeScript 7.
 
 ## Estructura del proyecto
 

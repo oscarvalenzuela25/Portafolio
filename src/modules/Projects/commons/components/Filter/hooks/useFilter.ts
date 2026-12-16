@@ -9,59 +9,54 @@ import {
 import { getTechnologiesByType } from '@utils/technologies';
 import useProjectsStore from '@stores/projectsStore';
 
+const getFilterParamsFromURL = (): FilterParams => {
+  const params = new URLSearchParams(window.location.search);
+
+  const searchFilterParams = params.get('search') || '';
+  const rawFrontend = params.get('frontendSearch') || '';
+  const rawBackend = params.get('backendSearch') || '';
+
+  const frontendKeys = rawFrontend.split(',').filter(Boolean);
+  const backendKeys = rawBackend.split(',').filter(Boolean);
+
+  const validFrontend = getTechnologiesByType('FRONTEND');
+  const validBackend = getTechnologiesByType('BACKEND');
+
+  const frontendFilterParams = validFrontend.filter(tech => frontendKeys.includes(tech?.key));
+  const backendFilterParams = validBackend.filter(tech => backendKeys.includes(tech?.key));
+
+  return {
+    searchFilterParams,
+    frontendFilterParams,
+    backendFilterParams,
+  };
+};
+
 const useFilter = () => {
   const [showFilters, setShowFilters] = useState(false);
-  const [firstRender, setFirstRender] = useState(true);
-
-  const [searchTempFilter, setSearchTempFilter] = useState<string>('');
-  const [frontendTempFilterSelected, setFrontendTempFilterSelected] = useState<
-    TechnologiesFilter[]
-  >([]);
-  const [backendTempFilterSelected, setBackendTempFilterSelected] = useState<TechnologiesFilter[]>(
-    []
-  );
+  const [initialFilters] = useState(getFilterParamsFromURL);
+  const { searchFilterParams, frontendFilterParams, backendFilterParams } = initialFilters;
+  const [searchTempFilter, setSearchTempFilter] = useState(searchFilterParams);
+  const [frontendTempFilterSelected, setFrontendTempFilterSelected] = useState(frontendFilterParams);
+  const [backendTempFilterSelected, setBackendTempFilterSelected] = useState(backendFilterParams);
 
   const setSearchFilter = useProjectsStore(state => state.setSearchFilter);
   const setFrontendFilter = useProjectsStore(state => state.setFrontendFilter);
   const setBackendFilter = useProjectsStore(state => state.setBackendFilter);
   const resetFilters = useProjectsStore(state => state.resetFilters);
 
-  const getFilterParamsFromURL = (): FilterParams => {
-    const params = new URLSearchParams(window.location.search);
-
-    const searchFilterParams = params.get('search') || '';
-    const rawFrontend = params.get('frontendSearch') || '';
-    const rawBackend = params.get('backendSearch') || '';
-
-    const frontendKeys = rawFrontend.split(',').filter(Boolean);
-    const backendKeys = rawBackend.split(',').filter(Boolean);
-
-    const validFrontend = getTechnologiesByType('FRONTEND');
-    const validBackend = getTechnologiesByType('BACKEND');
-
-    const frontendFilterParams = validFrontend.filter(tech => frontendKeys.includes(tech?.key));
-    const backendFilterParams = validBackend.filter(tech => backendKeys.includes(tech?.key));
-
-    return {
-      searchFilterParams,
-      frontendFilterParams,
-      backendFilterParams,
-    };
-  };
-
   useEffect(() => {
-    if (firstRender) {
-      const { searchFilterParams, frontendFilterParams, backendFilterParams } =
-        getFilterParamsFromURL();
-      setSearchTempFilter(searchFilterParams);
-      setFrontendTempFilterSelected(frontendFilterParams);
-      setBackendTempFilterSelected(backendFilterParams);
-      setSearchFilter(searchFilterParams);
-      setFrontendFilter(frontendFilterParams);
-      setBackendFilter(backendFilterParams);
-      setFirstRender(false);
-    }
-  }, []);
+    setSearchFilter(searchFilterParams);
+    setFrontendFilter(frontendFilterParams);
+    setBackendFilter(backendFilterParams);
+  }, [
+    searchFilterParams,
+    frontendFilterParams,
+    backendFilterParams,
+    setSearchFilter,
+    setFrontendFilter,
+    setBackendFilter,
+  ]);
 
   const handleToggleFilters = useCallback(() => {
     setShowFilters(prevState => !prevState);
