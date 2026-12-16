@@ -1,7 +1,8 @@
 # Guía para agentes
 
-Este repositorio es un portafolio estático construido con Astro 5, React 18 y
-TypeScript estricto. La página principal es un catálogo interactivo de proyectos
+Este repositorio es un portafolio estático construido con Astro, React y
+TypeScript estricto. `package.json` y `package-lock.json` fijan las versiones
+compatibles. La página principal es un catálogo interactivo de proyectos
 y las demás rutas son ejercicios frontend independientes.
 
 El objetivo de estas instrucciones es que las skills instaladas se usen con
@@ -9,6 +10,11 @@ criterio para mejorar el código sin introducir complejidad, rediseños o
 despliegues no solicitados.
 
 ## Antes de modificar código
+
+Para todo cambio o revisión frontend, lee y aplica
+[calidad frontend](skills/frontend-quality/SKILL.md) junto con las skills de
+la tabla que correspondan al alcance. Usa las skills locales como referencia
+para las convenciones del portafolio.
 
 1. Revisa `package.json`, `astro.config.mjs`, `tsconfig.json` y los archivos
    directamente relacionados con la tarea.
@@ -30,9 +36,9 @@ Si dos recomendaciones entran en conflicto, aplica este orden:
 5. Consistencia visual y convenciones existentes.
 6. Preferencias generales de una skill.
 
-No uses APIs de React 19: este proyecto utiliza React 18. No actualices Astro,
-React, Wrangler ni otras dependencias como efecto secundario de una tarea no
-relacionada.
+En una actualización de dependencias, revisa las guías oficiales de migración,
+mantén el lockfile y verifica la resolución de peers sin forzar versiones
+incompatibles. Evita actualizar dependencias por efecto secundario de otra tarea.
 
 ## Mapa del proyecto
 
@@ -81,6 +87,8 @@ Reglas específicas del repositorio:
 - Prefiere Astro para contenido estático y React sólo para interacción real.
 - Usa la directiva de hidratación menos agresiva que satisfaga el caso. No
   introduzcas `client:only` por defecto.
+- Genera la URL canónica de cada página con `Astro.url.pathname` y `Astro.site`.
+  Conserva el origen de producción también en los builds de vista previa.
 - Conserva las demos aisladas y evita mover sus estilos al ámbito global.
 - Consulta la documentación oficial actual de Astro antes de usar o cambiar
   APIs, integraciones, configuración o adaptadores.
@@ -105,7 +113,7 @@ En la portada sí puede proponerse una identidad propia, pero debe ser coherente
 responsive y accesible. Evita efectos decorativos que empeoren la legibilidad,
 la navegación por teclado o `prefers-reduced-motion`.
 
-### `vercel-react-best-practices`
+### `react-best-practices`
 
 Archivo: `skills/react-best-practices/SKILL.md`
 
@@ -129,7 +137,7 @@ Prioriza en este proyecto:
 
 Las reglas específicas de Next.js o React Server Components no aplican aquí.
 
-### `vercel-composition-patterns`
+### `composition-patterns`
 
 Archivo: `skills/composition-patterns/SKILL.md`
 
@@ -143,7 +151,7 @@ Archivo: `skills/composition-patterns/SKILL.md`
 No conviertas un componente pequeño en un sistema de composición. Prefiere una
 API sencilla hasta que existan variantes o consumidores reales. Usa variantes
 explícitas, `children` y contratos de contexto claros cuando reduzcan
-acoplamiento. Omite todas las reglas marcadas como React 19.
+acoplamiento. Comprueba la disponibilidad de cada API en la versión instalada.
 
 ### `typescript-advanced-types`
 
@@ -301,6 +309,16 @@ Para este sitio estático, el flujo esperado es:
 No cambies el proyecto a SSR ni añadas un adapter de Workers sólo para poder
 desplegarlo. Un despliegue es una mutación externa y requiere petición
 explícita.
+
+## Ramas y publicación
+
+- Crea ramas de trabajo desde `development` actualizado y abre sus PR a esa rama.
+- Promueve versiones verificadas de `development` a `master` por PR.
+- GitHub Actions publica el artefacto estático validado en el proyecto
+  `portafolio` de Cloudflare Pages. `development` publica la vista previa y
+  `master` publica en `https://portfolio.nodia-tools.cv/`.
+- El sitio y su despliegue se mantienen en este repositorio. El subdominio
+  comparte la zona DNS de `nodia-tools.cv`.
 
 ## Combinaciones recomendadas
 
