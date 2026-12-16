@@ -1,0 +1,90 @@
+name: Portfolio CI/CD
+
+on:
+  pull_request:
+    branches: [development, master]
+  push:
+    branches: [development, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  build:
+    name: Build and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check static entry points
+        run: |
+          test -s dist/index.html
+          test -s dist/16-star-rating-component/index.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portfolio-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    if: >-
+      vars.PAGES_DIRECT_UPLOAD == 'true' &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/development' || github.ref == 'refs/heads/master')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: ${{ github.ref_name == 'master' && 'Production' || 'Preview' }}
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: portfolio-dist
+          path: dist
+      - name: Upload the validated build
+        id: publish
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npx --no-install wrangler pages deploy dist --project-name=portafolio \
+            --branch="$GITHUB_REF_NAME" --commit-hash="$GITHUB_SHA" | tee "$RUNNER_TEMP/pages-deploy.log"
+          url=$(grep -om1 -E 'https://[a-z0-9]+\.portafolio-928\.pages\.dev' "$RUNNER_TEMP/pages-deploy.log")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Verify the deployed site
+        env:
+          DEPLOYMENT_URL: ${{ steps.publish.outputs.url }}
+        run: |
+          set -euo pipefail
+          for file in index.html 16-star-rating-component/index.html; do
+            curl --fail --silent --show-error --retry 6 --retry-all-errors --max-time 15 \
+              "${DEPLOYMENT_URL}/${file%index.html}" --output "$RUNNER_TEMP/portfolio-smoke.html"
+            cmp "dist/$file" "$RUNNER_TEMP/portfolio-smoke.html"
+          done
