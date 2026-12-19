@@ -1,19 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 .portfolio {
-  --background: #181c22;
-  --foreground: #f3efe7;
-  --card: #21262d;
-  --muted: #282e36;
-  --muted-foreground: #b7bbc2;
-  --primary: #bad1e8;
-  --primary-foreground: #171c24;
-  --secondary: #293440;
-  --secondary-foreground: #e1eaf3;
-  --accent: #35485b;
-  --border: #414a55;
-  --input: #79838f;
-  --ring: #bad1e8;
+  --background: light-dark(#f7f8fa, #181c22);
+  --foreground: light-dark(#19212c, #f3efe7);
+  --card: light-dark(#ffffff, #21262d);
+  --muted: light-dark(#e8edf3, #282e36);
+  --muted-foreground: light-dark(#454f5c, #b7bbc2);
+  --primary: light-dark(#24507c, #bad1e8);
+  --primary-foreground: light-dark(#ffffff, #171c24);
+  --secondary: light-dark(#deebf7, #293440);
+  --secondary-foreground: light-dark(#253e57, #e1eaf3);
+  --accent: light-dark(#ccdff0, #35485b);
+  --border: light-dark(#c2cbd6, #414a55);
+  --input: light-dark(#647487, #79838f);
+  --ring: var(--primary);
   --display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
   color-scheme: dark;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
@@ -24,6 +24,40 @@
   min-height: 100dvh;
   color: var(--foreground);
   font: 1rem / 1.5 var(--font-sans);
+}
+
+[data-portfolio-mode='light'] .portfolio {
+  color-scheme: light;
+}
+
+[data-portfolio-palette='graphite'] .portfolio {
+  --background: light-dark(#f0f0f0, #1a1a1a);
+  --foreground: light-dark(#333333, #e4e4e4);
+  --card: light-dark(#f8f8f8, #202020);
+  --muted: light-dark(#e4e4e4, #2d2d2d);
+  --muted-foreground: light-dark(#535353, #b8b8b8);
+  --primary: light-dark(#555555, #c4c4c4);
+  --primary-foreground: light-dark(#ffffff, #1a1a1a);
+  --secondary: light-dark(#dfdfdf, #313131);
+  --secondary-foreground: var(--foreground);
+  --accent: light-dark(#d5d5d5, #454545);
+  --border: light-dark(#c6c6c6, #454545);
+  --input: light-dark(#6d6d6d, #8c8c8c);
+}
+
+[data-portfolio-palette='sage-garden'] .portfolio {
+  --background: light-dark(#f8f7f4, #181e19);
+  --foreground: light-dark(#222c24, #edf3e9);
+  --card: light-dark(#ffffff, #212a22);
+  --muted: light-dark(#e8ede4, #2a362b);
+  --muted-foreground: light-dark(#46564b, #b9c8ba);
+  --primary: light-dark(#3c6447, #adc9ae);
+  --primary-foreground: light-dark(#ffffff, #152018);
+  --secondary: light-dark(#dce9db, #2c3c2e);
+  --secondary-foreground: var(--foreground);
+  --accent: light-dark(#cfdfcd, #3a4e3c);
+  --border: light-dark(#c4cdbf, #48594a);
+  --input: light-dark(#647568, #829283);
 }
 
 .portfolio :focus-visible {
@@ -54,7 +88,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-.portfolio-header-inner,
 .portfolio-footer .portfolio-shell {
   display: flex;
   align-items: center;
@@ -63,6 +96,10 @@
 }
 
 .portfolio-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
   min-height: 4.125rem;
 }
 
@@ -76,6 +113,7 @@
 .portfolio-nav {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: clamp(0.75rem, 2.5vw, 2.25rem);
 }
 
@@ -305,6 +343,10 @@
   height: 2.75rem;
 }
 
+[data-portfolio-mode='light'] .portfolio .technology-badge {
+  color: var(--foreground);
+}
+
 .portfolio .catalog-card-body h3 {
   font: 600 clamp(1.35rem, 2.6vw, 2rem) / 1.1 var(--display);
   letter-spacing: -0.015em;
@@ -332,14 +374,21 @@
   }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 640px) {
   .portfolio-header-inner {
-    flex-wrap: wrap;
-    padding-top: 0.65rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.25rem;
+    padding-top: 0.35rem;
   }
 
   .portfolio-nav {
-    width: 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .portfolio-wordmark {
+    overflow-wrap: anywhere;
   }
 }
 

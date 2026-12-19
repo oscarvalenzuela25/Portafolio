@@ -1,0 +1,108 @@
+---
+import Layout from './Layout.astro';
+import PortfolioAppearance from './PortfolioAppearance.astro';
+import PortfolioPreferences from '@components/PortfolioPreferences.astro';
+import Projects from 'src/modules/Projects/pages/main/Projects/Projects';
+import projects from '@db/projects.json';
+import { portfolioMessages, portfolioPaths, type PortfolioLanguage } from 'src/i18n/portfolio';
+import '@styles/home.css';
+
+interface Props {
+  language: PortfolioLanguage;
+}
+
+const { language } = Astro.props;
+const copy = portfolioMessages[language];
+
+const highlights = [
+  { id: 21, name: 'Nodia' },
+  { id: 20, name: 'Nodia DB' },
+] as const;
+---
+
+<Layout title={copy.title} description={copy.description} language={language}>
+  {Object.entries(portfolioPaths).map(([locale, path]) => (
+    <link slot="head" rel="alternate" hreflang={locale} href={new URL(path, Astro.site)} />
+  ))}
+  <link slot="head" rel="alternate" hreflang="x-default" href={new URL(portfolioPaths.es, Astro.site)} />
+  <PortfolioAppearance slot="head" />
+
+  <div class="portfolio">
+    <a class="portfolio-skip" href="#catalogo">{copy.skip}</a>
+    <header class="portfolio-header">
+      <div class="portfolio-shell portfolio-header-inner">
+        <a class="portfolio-wordmark" href={portfolioPaths[language]} aria-label={copy.home}>Oscar Valenzuela</a>
+        <nav class="portfolio-nav" aria-label={copy.navigation}>
+          <a href="#casos">{copy.cases}</a>
+          <a href="#catalogo">{copy.projects}</a>
+          <a href="https://github.com/oscarvalenzuela25">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <PortfolioPreferences language={language} />
+      </div>
+    </header>
+
+    <main class="portfolio-shell">
+      <header class="studies-intro">
+        <h1 id="casos">{copy.heading}</h1>
+        <div>
+          <p>{copy.intro}</p>
+          <a class="portfolio-link" href="#catalogo">{copy.allProjects} <span aria-hidden="true">↓</span></a>
+        </div>
+      </header>
+
+      {highlights.map(({ id, name }) => {
+        const project = projects.find(item => item.id === id);
+        if (!project) return null;
+
+        const { context, imageDescription, action, details } = copy.studies[id];
+        const description = language === 'en' ? project.en?.description : project.description;
+
+        return (
+          <article class:list={['study', id === 20 && 'study-reversed']} aria-labelledby={`study-${id}`}>
+            <div class="study-summary">
+              <p class="study-category">{context}</p>
+              <h2 id={`study-${id}`}>{name}</h2>
+              <p class="study-description">{description}</p>
+            </div>
+            <figure class="study-figure">
+              <img
+                src={project.image}
+                alt={imageDescription}
+                width="1280"
+                height="800"
+                loading={id === 20 ? 'lazy' : 'eager'}
+                decoding="async"
+                fetchpriority={id === 21 ? 'high' : 'auto'}
+              />
+              <figcaption>{new URL(project.url).hostname}</figcaption>
+            </figure>
+            <div class="study-meta">
+              <dl>
+                {details.map(([label, value]) => (
+                  <div><dt>{label}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+              <div class="study-actions">
+                <a class="portfolio-link study-demo" href={project.url}>{action} <span aria-hidden="true">↗</span></a>
+                {project.urlRepository && <a class="portfolio-link" href={project.urlRepository} aria-label={copy.sourceFor(name)}>{copy.source} <span aria-hidden="true">↗</span></a>}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+
+      <section class="portfolio-catalog studies-catalog" id="catalogo" tabindex="-1" aria-labelledby="studies-catalog">
+        <h2 id="studies-catalog">{copy.allProjects}</h2>
+        <Projects client:only="react" language={language} />
+        <noscript><p>{copy.noCatalog}</p></noscript>
+      </section>
+    </main>
+
+    <footer class="portfolio-footer">
+      <div class="portfolio-shell">
+        <span>Oscar Valenzuela</span>
+        <a href="https://www.linkedin.com/in/oscar-valenzuela-rojas-8b54701aa/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </div>
+</Layout>

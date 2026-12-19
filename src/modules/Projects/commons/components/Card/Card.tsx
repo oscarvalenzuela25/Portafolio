@@ -1,9 +1,13 @@
 import type { Project } from '@utils/types';
+import type { PortfolioLanguage } from 'src/i18n/portfolio';
+import { catalogMessages } from '../../catalogMessages';
 import TechnologySection from './ui/TechnologySection/TechnologySection';
 import './styles.css';
 
-const Card = ({ project }: { project: Project }) => {
-  const { title, description, frontend, backend, url, externalLink, urlRepository, image } = project;
+const Card = ({ project, language }: { project: Project; language: PortfolioLanguage }) => {
+  const copy = catalogMessages[language];
+  const { frontend, backend, url, externalLink, urlRepository, image } = project;
+  const { title, description } = language === 'en' ? (project.en ?? project) : project;
   const name = title.replace(/^\d+°\s*/, '');
   const technologies = [...new Set([...frontend, ...backend])];
 
@@ -12,7 +16,7 @@ const Card = ({ project }: { project: Project }) => {
       <a
         className="catalog-card-media"
         href={url}
-        aria-label={`Abrir ${name}`}
+        aria-label={copy.openProject(name)}
         target={externalLink ? '_blank' : undefined}
         rel={externalLink ? 'noreferrer' : undefined}
       >
@@ -30,26 +34,26 @@ const Card = ({ project }: { project: Project }) => {
       <div className="catalog-card-body">
         <h3>{name}</h3>
         {description && <p>{description}</p>}
-        <TechnologySection technologies={technologies} />
+        <TechnologySection technologies={technologies} label={copy.technologies} />
         <div className="catalog-card-actions">
           <a
             className="project-action"
             href={url}
-            aria-label={`Abrir proyecto ${name}`}
+            aria-label={copy.openProject(name)}
             target={externalLink ? '_blank' : undefined}
             rel={externalLink ? 'noreferrer' : undefined}
           >
-            Abrir proyecto <span aria-hidden="true">↗</span>
+            {copy.open} <span aria-hidden="true">↗</span>
           </a>
           {urlRepository && (
             <a
               className="project-source"
               href={urlRepository}
-              aria-label={`Ver código de ${name}`}
+              aria-label={copy.sourceFor(name)}
               target="_blank"
               rel="noreferrer"
             >
-              Código <span aria-hidden="true">↗</span>
+              {copy.source} <span aria-hidden="true">↗</span>
             </a>
           )}
         </div>

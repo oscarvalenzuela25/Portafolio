@@ -17,7 +17,9 @@ export function filterData({ searchFilter, frontendFilter, backendFilter }: Args
   return projects
     .filter(project => {
       const stack = [...project.frontend, ...project.backend].map(key => getTechnologyInfo(key).label);
-      const text = normalize([project.title, project.description, ...stack].join(' '));
+      const text = normalize(
+        [project.title, project.description, project.en?.title, project.en?.description, ...stack].join(' '),
+      );
 
       return (
         terms.every(term => text.includes(term)) &&

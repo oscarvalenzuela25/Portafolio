@@ -1,26 +1,30 @@
 import { useState } from 'react';
+import type { PortfolioLanguage } from 'src/i18n/portfolio';
+import { catalogMessages } from '../../catalogMessages';
 import useFilter from './hooks/useFilter';
 import './styles.css';
 
 type Props = {
   onApply: () => void;
+  language: PortfolioLanguage;
 };
 
-const Filter = ({ onApply }: Props) => {
+const Filter = ({ onApply, language }: Props) => {
+  const copy = catalogMessages[language];
   const [showTechnologies, setShowTechnologies] = useState(false);
   const { draft, frontendOptions, backendOptions, setSearch, setTechnology, submit, clear } =
     useFilter(onApply);
   const selectionCount = draft.frontendFilter.length + draft.backendFilter.length;
   const groups = [
     { field: 'frontendFilter', label: 'Frontend', options: frontendOptions },
-    { field: 'backendFilter', label: 'Backend y datos', options: backendOptions },
+    { field: 'backendFilter', label: copy.backend, options: backendOptions },
   ] as const;
 
   return (
     <form
       className="catalog-filter"
       role="search"
-      aria-label="Filtrar proyectos"
+      aria-label={copy.filter}
       onSubmit={event => {
         event.preventDefault();
         submit();
@@ -28,11 +32,11 @@ const Filter = ({ onApply }: Props) => {
     >
       <div className="catalog-filter-bar">
         <label className="catalog-search">
-          <span>Buscar proyectos</span>
+          <span>{copy.searchLabel}</span>
           <input
             type="search"
             name="search"
-            placeholder="Nombre, descripción o tecnología"
+            placeholder={copy.searchPlaceholder}
             value={draft.searchFilter}
             onChange={event => setSearch(event.target.value)}
           />
@@ -44,14 +48,14 @@ const Filter = ({ onApply }: Props) => {
           aria-expanded={showTechnologies}
           onClick={() => setShowTechnologies(open => !open)}
         >
-          Tecnologías{selectionCount > 0 && ` (${selectionCount})`}
+          {copy.technologies}{selectionCount > 0 && ` (${selectionCount})`}
           <span aria-hidden="true">{showTechnologies ? '−' : '+'}</span>
         </button>
         <button type="submit" className="catalog-filter-submit">
-          Buscar
+          {copy.search}
         </button>
         <button type="button" className="catalog-filter-clear" onClick={clear}>
-          Limpiar filtros
+          {copy.clear}
         </button>
       </div>
       <div className="catalog-technologies" id="catalog-technologies" hidden={!showTechnologies}>
@@ -73,7 +77,7 @@ const Filter = ({ onApply }: Props) => {
           </fieldset>
         ))}
         <button type="submit" className="catalog-filter-submit">
-          Aplicar filtros
+          {copy.apply}
         </button>
       </div>
     </form>
