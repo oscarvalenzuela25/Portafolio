@@ -25,6 +25,7 @@ const highlights = [
     <link slot="head" rel="alternate" hreflang={locale} href={new URL(path, Astro.site)} />
   ))}
   <link slot="head" rel="alternate" hreflang="x-default" href={new URL(portfolioPaths.es, Astro.site)} />
+  <link slot="head" rel="stylesheet" href="/portfolio-themes.css" />
   <PortfolioAppearance slot="head" />
 
   <div class="portfolio">
