@@ -1,5 +1,5 @@
 ---
-import { palettes } from '@layouts/portfolioAppearance';
+import presets from '@theme/nodia-presets.json';
 import { portfolioMessages, portfolioPaths, type PortfolioLanguage } from 'src/i18n/portfolio';
 
 interface Props {
@@ -32,15 +32,29 @@ const copy = portfolioMessages[language];
         <path d="M7.5 12h.01m2-4h.01m4-.5h.01m3.5 3h.01" stroke-linecap="round" stroke-width="2.6" />
       </svg>
       <span class="preference-label">{copy.palette}:</span>
-      <span data-palette-name>{palettes.nodia}</span>
+      <span data-palette-name>{presets[0].name}</span>
     </summary>
-    <div class="preference-options">
-      {Object.entries(palettes).map(([id, name]) => (
-        <button type="button" data-palette={id} aria-pressed={id === 'nodia'}>
-          <span class="palette-swatch" aria-hidden="true"></span>
-          {name}
-        </button>
-      ))}
+    <div class="palette-panel">
+      <label class="palette-search-label" for="portfolio-theme-search">{copy.searchTheme}</label>
+      <input
+        class="palette-search"
+        id="portfolio-theme-search"
+        type="search"
+        placeholder={copy.themePlaceholder}
+        autocomplete="off"
+        aria-controls="portfolio-theme-options"
+      />
+      <div class="palette-options" id="portfolio-theme-options" role="group" aria-label={copy.palette}>
+        {presets.map(({ id, name }) => (
+          <button type="button" class="palette-option" data-palette={id} aria-pressed={id === 'nodia'}>
+            <span class="palette-swatches" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="palette-option-name">{name}</span>
+          </button>
+        ))}
+      </div>
+      <p class="palette-empty" role="status" data-empty-message={copy.noThemes}></p>
     </div>
   </details>
 
@@ -56,26 +70,39 @@ const copy = portfolioMessages[language];
 </div>
 
 <script>
-  import { appearanceKeys, palettes } from '@layouts/portfolioAppearance';
+  import { appearanceKeys } from '@layouts/portfolioAppearance';
 
   const root = document.documentElement;
   const controls = document.querySelector('.portfolio-preferences');
   const modeToggle = controls?.querySelector('.mode-toggle');
-  const paletteName = controls?.querySelector('[data-palette-name]');
-  const paletteOptions = controls?.querySelectorAll<HTMLButtonElement>('[data-palette]');
+  const paletteControl = controls?.querySelector<HTMLDetailsElement>('.palette-control');
+  const paletteName = paletteControl?.querySelector('[data-palette-name]');
+  const paletteSearch = paletteControl?.querySelector<HTMLInputElement>('.palette-search');
+  const paletteList = paletteControl?.querySelector('.palette-options');
+  const noThemes = paletteControl?.querySelector<HTMLElement>('.palette-empty');
+  const paletteOptions = Array.from(paletteControl?.querySelectorAll<HTMLButtonElement>('.palette-option') ?? []);
+  const themeNames = paletteOptions.map(option => option.textContent?.trim() ?? '');
 
   function renderPreferences() {
     const palette = root.dataset.portfolioPalette;
     modeToggle?.setAttribute('aria-pressed', String(root.dataset.portfolioMode === 'dark'));
 
-    if (paletteName) {
-      const active = paletteOptions && Array.from(paletteOptions).find(option => option.dataset.palette === palette);
-      paletteName.textContent = active?.textContent?.trim() || palettes.nodia;
-    }
-
-    paletteOptions?.forEach(option => {
-      option.setAttribute('aria-pressed', String(option.dataset.palette === palette));
+    paletteOptions.forEach((option, index) => {
+      const selected = option.dataset.palette === palette;
+      option.setAttribute('aria-pressed', String(selected));
+      if (selected && paletteName) paletteName.textContent = themeNames[index];
     });
+  }
+
+  function filterThemes() {
+    const search = paletteSearch?.value.trim().toLowerCase() ?? '';
+    paletteOptions.forEach((option, index) => {
+      option.hidden = !themeNames[index].toLowerCase().includes(search);
+    });
+
+    const empty = paletteOptions.every(option => option.hidden);
+    if (paletteList) paletteList.scrollTop = 0;
+    if (noThemes) noThemes.textContent = empty ? (noThemes.dataset.emptyMessage ?? '') : '';
   }
 
   function savePreference(key: string, value: string) {
@@ -101,7 +128,44 @@ const copy = portfolioMessages[language];
     renderPreferences();
   });
 
-  paletteOptions?.forEach(option => {
+  paletteControl?.addEventListener('toggle', () => {
+    if (!paletteControl.open || !paletteSearch) return;
+
+    paletteSearch.value = '';
+    filterThemes();
+    paletteSearch.focus({ preventScroll: true });
+    paletteList?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
+  });
+
+  paletteSearch?.addEventListener('input', filterThemes);
+
+  paletteControl?.addEventListener('keydown', event => {
+    const { key, target } = event;
+    const visible = paletteOptions.filter(option => !option.hidden);
+
+    if (key === 'Enter' && target === paletteSearch) {
+      event.preventDefault();
+      visible[0]?.click();
+      return;
+    }
+
+    if (key !== 'ArrowDown' && key !== 'ArrowUp') return;
+    const fromSearch = target === paletteSearch;
+    const current = visible.findIndex(option => option === target);
+    if (!fromSearch && current < 0) return;
+
+    event.preventDefault();
+    if (fromSearch) {
+      visible.at(key === 'ArrowDown' ? 0 : -1)?.focus();
+    } else if (key === 'ArrowUp' && current === 0) {
+      paletteSearch?.focus();
+    } else {
+      const next = current + (key === 'ArrowDown' ? 1 : -1);
+      visible[next]?.focus();
+    }
+  });
+
+  paletteOptions.forEach(option => {
     option.addEventListener('click', () => {
       const palette = option.dataset.palette;
       if (!palette) return;
@@ -133,6 +197,7 @@ const copy = portfolioMessages[language];
 
 <style>
   .portfolio-preferences {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -175,6 +240,12 @@ const copy = portfolioMessages[language];
     width: 1.25rem;
     height: 1.25rem;
     flex: none;
+  }
+
+  [data-palette-name] {
+    max-width: clamp(4.75rem, 18vw, 9rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mode-toggle svg {
@@ -224,7 +295,7 @@ const copy = portfolioMessages[language];
     white-space: nowrap;
   }
 
-  .preference-options :is(a, button) {
+  .preference-options a {
     display: flex;
     align-items: center;
     gap: 0.55rem;
@@ -240,15 +311,17 @@ const copy = portfolioMessages[language];
     cursor: pointer;
   }
 
-  .preference-options :is(a, button):hover {
+  .preference-options a:hover {
     background: var(--muted);
   }
 
-  .preference-options :is([aria-current='true'], [aria-pressed='true']) {
+  .preference-options [aria-current='true'],
+  .palette-option[aria-pressed='true'] {
     font-weight: 700;
   }
 
-  .preference-options :is([aria-current='true'], [aria-pressed='true'])::after {
+  .preference-options [aria-current='true']::after,
+  .palette-option[aria-pressed='true']::after {
     content: '';
     width: 0.36em;
     height: 0.68em;
@@ -258,26 +331,157 @@ const copy = portfolioMessages[language];
     transform: rotate(45deg);
   }
 
-  .palette-swatch {
-    width: 0.8rem;
-    height: 0.8rem;
-    flex: none;
+  .palette-panel {
+    position: absolute;
+    z-index: 2;
+    inset: calc(100% + 0.25rem) 0 auto auto;
+    width: min(340px, calc(100vw - 2 * var(--gutter)));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--theme-popover);
+    color: var(--foreground);
+    box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 24%);
+  }
+
+  .palette-search-label {
+    display: block;
+    margin: 0.7rem 0.75rem 0.3rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .palette-search {
+    display: block;
+    width: calc(100% - 1.5rem);
+    min-height: 2.75rem;
+    margin: 0 0.75rem 0.5rem;
+    padding: 0.45rem 0.75rem;
     border: 1px solid var(--input);
-    border-radius: 50%;
-    background: #bad1e8;
+    border-radius: 0.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.95rem;
   }
 
-  [data-palette='graphite'] .palette-swatch {
-    background: #a0a0a0;
+  .palette-search::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
   }
 
-  [data-palette='sage-garden'] .palette-swatch {
-    background: #adc9ae;
+  .palette-options {
+    --thumb-color: color-mix(in srgb, var(--foreground) 20%, transparent);
+    --thumb-hover: color-mix(in srgb, var(--foreground) 35%, transparent);
+    max-height: min(22rem, calc(100dvh - 10rem));
+    padding: 0.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb-color) transparent;
+  }
+
+  .palette-options::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .palette-options::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .palette-options::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .palette-options::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: var(--thumb-color);
+  }
+
+  .palette-options::-webkit-scrollbar-thumb:hover {
+    background: var(--thumb-hover);
+  }
+
+  .palette-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: 500 0.875rem / 1.25 var(--font-sans);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .palette-option[hidden] {
+    display: none;
+  }
+
+  .palette-option[aria-pressed='true'] {
+    background: var(--selected-theme);
+  }
+
+  .palette-option:hover {
+    background: var(--hover-theme);
+  }
+
+  .palette-option:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .palette-option::after {
+    margin-inline-end: 0.3rem;
+  }
+
+  .palette-swatches {
+    display: inline-flex;
+    overflow: hidden;
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+  }
+
+  .palette-swatches span {
+    width: 0.75rem;
+    height: 1.5rem;
+  }
+
+  .palette-swatches span:nth-child(1) {
+    background: var(--theme-primary);
+  }
+
+  .palette-swatches span:nth-child(2) {
+    background: var(--theme-secondary);
+  }
+
+  .palette-swatches span:nth-child(3) {
+    background: var(--theme-background);
+  }
+
+  .palette-empty {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .palette-empty:not(:empty) {
+    padding: 0.25rem 0.75rem 0.75rem;
   }
 
   @media (max-width: 640px) {
     .language-control .preference-options {
       inset-inline: 0 auto;
+    }
+
+    .palette-control {
+      position: static;
     }
   }
 </style>
