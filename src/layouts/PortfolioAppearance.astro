@@ -1,0 +1,39 @@
+---
+import { portfolioPaths } from 'src/i18n/portfolio';
+import { appearanceKeys, palettes } from './portfolioAppearance';
+
+const bootstrap = { portfolioPaths, appearanceKeys, paletteIds: Object.keys(palettes) };
+---
+
+<script define:vars={{ bootstrap }}>
+  const { portfolioPaths, appearanceKeys, paletteIds } = bootstrap;
+  const root = document.documentElement;
+  const url = new URL(window.location.href);
+  const requested = url.searchParams.get('default-language');
+
+  if ((requested === 'es' || requested === 'en') && requested !== root.lang) {
+    url.pathname = portfolioPaths[requested];
+    window.location.replace(url.href);
+  }
+
+  function restoreAppearance() {
+    let palette = 'nodia';
+    let mode = 'dark';
+
+    try {
+      const savedPalette = localStorage.getItem(appearanceKeys.palette);
+      if (paletteIds.includes(savedPalette)) palette = savedPalette;
+      if (localStorage.getItem(appearanceKeys.mode) === 'light') mode = 'light';
+    } catch {
+      // Keep the defaults if the browser blocks storage.
+    }
+
+    root.dataset.portfolioPalette = palette;
+    root.dataset.portfolioMode = mode;
+  }
+
+  restoreAppearance();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreAppearance();
+  });
+</script>

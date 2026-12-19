@@ -22,6 +22,8 @@
 
 La portada presenta los casos de Nodia y Nodia DB. El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, descripción o tecnología, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
 
+La portada está disponible en [español](https://portfolio.nodia-tools.cv/?default-language=es) e [inglés](https://portfolio.nodia-tools.cv/?default-language=en). El parámetro `default-language` abre el idioma indicado y el selector del encabezado permite cambiarlo. La ruta directa en inglés es `/en/`. La paleta y el modo claro u oscuro se guardan en el navegador.
+
 ## Proyectos destacados
 
 ### Nodia

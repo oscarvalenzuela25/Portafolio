@@ -1,25 +1,28 @@
 ---
 import '@styles/normalize.css';
+import type { PortfolioLanguage } from 'src/i18n/portfolio';
 
 interface Props {
   title: string;
   description?: string;
+  language?: PortfolioLanguage;
 }
 
-const { title, description = `Demostración del reto «${title}» de Frontend Mentor.` } = Astro.props;
+const { title, description = `Demostración del reto «${title}» de Frontend Mentor.`, language = 'es' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <slot />

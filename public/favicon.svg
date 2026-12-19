@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="portfolio" x1="36" y1="256" x2="476" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00b8b5" />
+      <stop offset="0.52" stop-color="#0758ed" />
+      <stop offset="1" stop-color="#6500ed" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#portfolio)" fill-rule="evenodd" d="M55 104h86c63 0 101 36 101 91s-38 91-101 91H91v103q0 19-19 19H55q-19 0-19-19V123q0-19 19-19Zm36 53v76h49c29 0 46-14 46-38s-17-38-46-38Z" />
+  <path fill="url(#portfolio)" d="M293 104h164q19 0 19 19v16q0 19-19 19H329v70h100q19 0 19 19v16q0 19-19 19H329v107q0 19-19 19h-17q-19 0-19-19V123q0-19 19-19Z" />
+</svg>

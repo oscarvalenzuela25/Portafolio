@@ -201,6 +201,10 @@
     "id": 19,
     "title": "19° Products · Blog con Astro y Strapi",
     "description": "Blog multipropósito con contenido administrable, demos temáticas y una arquitectura reutilizable orientada a producto.",
+    "en": {
+      "title": "19° Products · Astro and Strapi blog",
+      "description": "A multipurpose blog with editable content, themed demos, and a reusable architecture designed for product development."
+    },
     "frontend": ["ASTRO", "REACTJS", "TYPESCRIPT", "STYLED-COMPONENTS"],
     "backend": ["STRAPI", "TYPESCRIPT"],
     "url": "https://products-blog-client.vercel.app",
@@ -213,6 +217,10 @@
     "id": 20,
     "title": "Nodia DB · Editor de diagramas ER",
     "description": "Diseña tablas y relaciones sin crear cuenta. Importa DBML, exporta SQL y guarda diagramas en el navegador o en una carpeta local.",
+    "en": {
+      "title": "Nodia DB · ER diagram editor",
+      "description": "Design tables and relationships without an account. Import DBML, export SQL, and save diagrams in your browser or a local folder."
+    },
     "frontend": ["REACTJS", "TYPESCRIPT", "VITE", "MATERIALUI", "ZUSTAND"],
     "backend": ["INDEXEDDB"],
     "url": "https://db.nodia-tools.cv/",
@@ -225,6 +233,10 @@
     "id": 21,
     "title": "Nodia · Plataforma de gestión con IA",
     "description": "Gestiona negocios, finanzas y reservas. NodiaAI es el harness de Nodia para GPT y Gemini, con sesiones del proveedor en modo Agentic y opción de API key.",
+    "en": {
+      "title": "Nodia · AI-powered management platform",
+      "description": "Manage businesses, finances, and reservations. NodiaAI is the Nodia harness for GPT and Gemini, with provider sessions in Agentic mode or API key access."
+    },
     "frontend": ["REACTJS", "MATERIALUI", "TYPESCRIPT", "VITE"],
     "backend": ["NODEJS", "NESTJS", "TYPESCRIPT", "POSTGRESQL", "PYTHON"],
     "url": "https://nodia-tools.cv/",

@@ -1,10 +1,13 @@
 import Card from '../../../commons/components/Card';
 import Filter from '../../../commons/components/Filter';
 import Pagination from '../../../commons/components/Pagination';
+import { catalogMessages } from '../../../commons/catalogMessages';
+import type { PortfolioLanguage } from 'src/i18n/portfolio';
 import useProjects from './hooks/useProjects';
 import './styles.css';
 
-const Projects = () => {
+const Projects = ({ language }: { language: PortfolioLanguage }) => {
+  const copy = catalogMessages[language];
   const {
     filterSummary,
     totalItems,
@@ -18,22 +21,23 @@ const Projects = () => {
 
   return (
     <>
-      <Filter onApply={resetPage} />
+      <Filter onApply={resetPage} language={language} />
       <p className="catalog-results" role="status">
-        <strong>{totalItems === 1 ? '1 proyecto' : `${totalItems} proyectos`}</strong>
+        <strong>{copy.count(totalItems)}</strong>
         {filterSummary.length > 0 && <span>{filterSummary.join(' · ')}</span>}
       </p>
 
       {totalItems > 0 ? (
         <>
-          <ul className="catalog-grid" aria-label="Listado de proyectos">
+          <ul className="catalog-grid" aria-label={copy.projectList}>
             {currentItems.map(project => (
               <li key={project.id}>
-                <Card project={project} />
+                <Card project={project} language={language} />
               </li>
             ))}
           </ul>
           <Pagination
+            language={language}
             currentPage={currentPage}
             totalItems={totalItems}
             itemsPerPage={itemsPerPage}
@@ -43,8 +47,8 @@ const Projects = () => {
         </>
       ) : (
         <div className="catalog-empty">
-          <h3>No encontramos proyectos</h3>
-          <p>Prueba con otra búsqueda o quita algún filtro de tecnología.</p>
+          <h3>{copy.emptyTitle}</h3>
+          <p>{copy.emptyDescription}</p>
         </div>
       )}
     </>

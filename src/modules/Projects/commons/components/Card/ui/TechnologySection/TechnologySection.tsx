@@ -4,13 +4,14 @@ import './styles.css';
 
 type Props = {
   technologies: string[];
+  label: string;
 };
 
-const TechnologySection = ({ technologies }: Props) => {
+const TechnologySection = ({ technologies, label }: Props) => {
   if (technologies.length === 0) return null;
 
   return (
-    <ul className="catalog-card-tech" role="list" aria-label="Tecnologías">
+    <ul className="catalog-card-tech" role="list" aria-label={label}>
       {technologies.map(key => {
         const { label, color, iconUrl } = getTechnologyInfo(key);
         const style: CSSProperties & { '--technology-color': string } = {
