@@ -22,7 +22,7 @@
 
 La portada presenta los casos de Nodia y Nodia DB. El catálogo reúne **16 demos de Frontend Mentor y 5 proyectos independientes**. Puedes buscar por nombre, descripción o tecnología, combinar filtros de tecnologías frontend y backend, y recorrer los resultados por páginas. Tus filtros se guardan en el navegador.
 
-La portada está disponible en [español](https://portfolio.nodia-tools.cv/?default-language=es) e [inglés](https://portfolio.nodia-tools.cv/?default-language=en). El parámetro `default-language` abre el idioma indicado y el selector del encabezado permite cambiarlo. La ruta directa en inglés es `/en/`. La paleta y el modo claro u oscuro se guardan en el navegador.
+La portada abre en español. El parámetro `default-language` permite abrirla en [español](https://portfolio.nodia-tools.cv/?default-language=es) o [inglés](https://portfolio.nodia-tools.cv/?default-language=en). El selector cambia el parámetro y conserva la ruta, los demás parámetros y el ancla. La paleta y el modo claro u oscuro se guardan en el navegador.
 
 El selector usa los 44 temas de [Nodia](https://github.com/oscarvalenzuela25/Nodia/tree/0e8ecd8593f3fb5d844c27e7c384f9d7a1f6b1b8/nodia-client/src/themes), en el mismo orden y con sus variantes clara y oscura. El catálogo local conserva sus identificadores y colores. Los temas derivados de tweakcn se distribuyen con su [licencia Apache 2.0](public/licenses/tweakcn.txt).
 

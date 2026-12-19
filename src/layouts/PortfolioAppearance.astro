@@ -1,20 +1,27 @@
 ---
-import { portfolioPaths } from 'src/i18n/portfolio';
+import { portfolioLanguageParam, portfolioMessages } from 'src/i18n/portfolio';
 import presets from '@theme/nodia-presets.json';
 import { appearanceKeys } from './portfolioAppearance';
 
-const bootstrap = { portfolioPaths, appearanceKeys, paletteIds: presets.map(({ id }) => id) };
+const { title, description } = portfolioMessages.en;
+const bootstrap = {
+  portfolioLanguageParam,
+  englishMetadata: { title, description },
+  appearanceKeys,
+  paletteIds: presets.map(({ id }) => id),
+};
 ---
 
 <script define:vars={{ bootstrap }}>
-  const { portfolioPaths, appearanceKeys, paletteIds } = bootstrap;
+  const { portfolioLanguageParam, englishMetadata, appearanceKeys, paletteIds } = bootstrap;
   const root = document.documentElement;
-  const url = new URL(window.location.href);
-  const requested = url.searchParams.get('default-language');
+  const requested = new URLSearchParams(window.location.search).get(portfolioLanguageParam);
 
-  if ((requested === 'es' || requested === 'en') && requested !== root.lang) {
-    url.pathname = portfolioPaths[requested];
-    window.location.replace(url.href);
+  if (requested === 'en') {
+    root.lang = 'en';
+    root.dataset.portfolioTranslation = 'pending';
+    document.title = englishMetadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', englishMetadata.description);
   }
 
   function restoreAppearance() {

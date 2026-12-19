@@ -1,27 +1,22 @@
 ---
 import presets from '@theme/nodia-presets.json';
-import { portfolioMessages, portfolioPaths, type PortfolioLanguage } from 'src/i18n/portfolio';
+import { portfolioLanguageQuery, portfolioMessages } from 'src/i18n/portfolio';
 
-interface Props {
-  language: PortfolioLanguage;
-}
-
-const { language } = Astro.props;
-const copy = portfolioMessages[language];
+const { es: copy, en: english } = portfolioMessages;
 ---
 
-<div class="portfolio-preferences" role="group" aria-label={copy.preferences}>
+<div class="portfolio-preferences" role="group" aria-label={copy.preferences} data-en-label={english.preferences}>
   <details name="portfolio-preference" class="language-control">
     <summary class="preference-trigger">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
         <path d="m12.9 15.1-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.1 6H17V4h-7V2H8v2H1v2h11.17A15.6 15.6 0 0 1 9 11.38 15.6 15.6 0 0 1 6.69 8h-2a17.6 17.6 0 0 0 3 4.59l-5.09 5.02L4 19l5-5 3.11 3.11.79-2.01ZM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2ZM15.88 17l1.62-4.33L19.12 17Z" />
       </svg>
-      <span class="preference-label">{copy.language}:</span>
-      <span>{language.toUpperCase()}</span>
+      <span class="preference-label" data-en-text={`${english.language}:`}>{copy.language}:</span>
+      <span data-en-text="EN">ES</span>
     </summary>
     <div class="preference-options">
-      <a href={portfolioPaths.es} lang="es" hreflang="es" aria-current={language === 'es' ? 'true' : undefined}>Español</a>
-      <a href={portfolioPaths.en} lang="en" hreflang="en" aria-current={language === 'en' ? 'true' : undefined}>English</a>
+      <a href={portfolioLanguageQuery('es')} lang="es" hreflang="es" aria-current="true" data-portfolio-language="es">Español</a>
+      <a href={portfolioLanguageQuery('en')} lang="en" hreflang="en" data-portfolio-language="en">English</a>
     </div>
   </details>
 
@@ -31,20 +26,21 @@ const copy = portfolioMessages[language];
         <path d="M12 3a9 9 0 1 0 0 18h1a1.8 1.8 0 0 0 1.4-2.93 1.8 1.8 0 0 1 1.4-2.92H17a4 4 0 0 0 4-4C21 6.66 16.97 3 12 3Z" />
         <path d="M7.5 12h.01m2-4h.01m4-.5h.01m3.5 3h.01" stroke-linecap="round" stroke-width="2.6" />
       </svg>
-      <span class="preference-label">{copy.palette}:</span>
+      <span class="preference-label" data-en-text={`${english.palette}:`}>{copy.palette}:</span>
       <span data-palette-name>{presets[0].name}</span>
     </summary>
     <div class="palette-panel">
-      <label class="palette-search-label" for="portfolio-theme-search">{copy.searchTheme}</label>
+      <label class="palette-search-label" for="portfolio-theme-search" data-en-text={english.searchTheme}>{copy.searchTheme}</label>
       <input
         class="palette-search"
         id="portfolio-theme-search"
         type="search"
         placeholder={copy.themePlaceholder}
+        data-en-placeholder={english.themePlaceholder}
         autocomplete="off"
         aria-controls="portfolio-theme-options"
       />
-      <div class="palette-options" id="portfolio-theme-options" role="group" aria-label={copy.palette}>
+      <div class="palette-options" id="portfolio-theme-options" role="group" aria-label={copy.palette} data-en-label={english.palette}>
         {presets.map(({ id, name }) => (
           <button type="button" class="palette-option" data-palette={id} aria-pressed={id === 'nodia'}>
             <span class="palette-swatches" aria-hidden="true">
@@ -54,11 +50,11 @@ const copy = portfolioMessages[language];
           </button>
         ))}
       </div>
-      <p class="palette-empty" role="status" data-empty-message={copy.noThemes}></p>
+      <p class="palette-empty" role="status" data-empty-message={copy.noThemes} data-en-empty-message={english.noThemes}></p>
     </div>
   </details>
 
-  <button class="preference-trigger mode-toggle" type="button" aria-label={copy.darkMode} aria-pressed="true">
+  <button class="preference-trigger mode-toggle" type="button" aria-label={copy.darkMode} data-en-label={english.darkMode} aria-pressed="true">
     <svg class="dark-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
       <path d="M21 13.35A8.98 8.98 0 0 1 10.65 3 9 9 0 1 0 21 13.35Z" />
     </svg>
