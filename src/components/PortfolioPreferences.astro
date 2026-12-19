@@ -128,11 +128,16 @@ const copy = portfolioMessages[language];
     renderPreferences();
   });
 
-  paletteControl?.addEventListener('toggle', () => {
-    if (!paletteControl.open || !paletteSearch) return;
+  paletteControl?.querySelector('summary')?.addEventListener('click', () => {
+    if (paletteControl.open || !paletteSearch) return;
 
     paletteSearch.value = '';
     filterThemes();
+  });
+
+  paletteControl?.addEventListener('toggle', () => {
+    if (!paletteControl.open || !paletteSearch) return;
+
     paletteSearch.focus({ preventScroll: true });
     paletteList?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
   });
