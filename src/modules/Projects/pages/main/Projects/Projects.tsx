@@ -6,7 +6,8 @@ import type { PortfolioLanguage } from 'src/i18n/portfolio';
 import useProjects from './hooks/useProjects';
 import './styles.css';
 
-const Projects = ({ language }: { language: PortfolioLanguage }) => {
+const Projects = () => {
+  const language: PortfolioLanguage = document.documentElement.lang === 'en' ? 'en' : 'es';
   const copy = catalogMessages[language];
   const {
     filterSummary,

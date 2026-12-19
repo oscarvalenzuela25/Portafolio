@@ -30,6 +30,10 @@
   font: 1rem / 1.5 var(--font-sans);
 }
 
+[data-portfolio-translation='pending'] .portfolio {
+  visibility: hidden;
+}
+
 [data-portfolio-mode='light'] .portfolio {
   color-scheme: light;
 }

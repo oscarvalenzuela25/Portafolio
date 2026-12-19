@@ -1,19 +1,17 @@
 ---
 import '@styles/normalize.css';
-import type { PortfolioLanguage } from 'src/i18n/portfolio';
 
 interface Props {
   title: string;
   description?: string;
-  language?: PortfolioLanguage;
 }
 
-const { title, description = `Demostración del reto «${title}» de Frontend Mentor.`, language = 'es' } = Astro.props;
+const { title, description = `Demostración del reto «${title}» de Frontend Mentor.` } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={language}>
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
