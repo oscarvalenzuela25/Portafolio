@@ -1,8 +1,9 @@
 ---
 import { portfolioPaths } from 'src/i18n/portfolio';
-import { appearanceKeys, palettes } from './portfolioAppearance';
+import presets from '@theme/nodia-presets.json';
+import { appearanceKeys } from './portfolioAppearance';
 
-const bootstrap = { portfolioPaths, appearanceKeys, paletteIds: Object.keys(palettes) };
+const bootstrap = { portfolioPaths, appearanceKeys, paletteIds: presets.map(({ id }) => id) };
 ---
 
 <script define:vars={{ bootstrap }}>

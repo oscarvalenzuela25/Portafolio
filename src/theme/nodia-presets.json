@@ -1,0 +1,266 @@
+[
+  {
+    "id": "nodia",
+    "name": "Nodia",
+    "light": {"background":"#f7f9f3", "card":"#ffffff", "surface":"#ffffff", "foreground":"#000000", "muted-foreground":"#333333", "primary":"#4f46e5", "primary-foreground":"#ffffff", "secondary":"#14b8a6", "border":"rgba(0, 0, 0, 0.15)", "hover":"rgba(0, 0, 0, 0.04)", "selected":"rgba(79, 70, 229, 0.08)"},
+    "dark": {"background":"#000000", "card":"#1a212b", "surface":"#1a212b", "foreground":"#ffffff", "muted-foreground":"#cccccc", "primary":"#818cf8", "primary-foreground":"#000000", "secondary":"#2dd4bf", "border":"#545454", "hover":"rgba(255, 255, 255, 0.08)", "selected":"rgba(129, 140, 248, 0.16)"}
+  },
+  {
+    "id": "tweakcn-default",
+    "name": "Tweakcn Default",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#0a0a0a", "muted-foreground":"#737373", "primary":"#171717", "primary-foreground":"#fafafa", "secondary":"#171717", "border":"#e5e5e5", "hover":"rgba(10, 10, 10, 0.04)", "selected":"rgba(23, 23, 23, 0.08)"},
+    "dark": {"background":"#0a0a0a", "card":"#171717", "surface":"#262626", "foreground":"#fafafa", "muted-foreground":"#a1a1a1", "primary":"#e5e5e5", "primary-foreground":"#171717", "secondary":"#fafafa", "border":"#282828", "hover":"rgba(250, 250, 250, 0.08)", "selected":"rgba(229, 229, 229, 0.16)"}
+  },
+  {
+    "id": "modern-minimal",
+    "name": "Modern Minimal",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#333333", "muted-foreground":"#6b7280", "primary":"#326fd1", "primary-foreground":"#ffffff", "secondary":"#4b5563", "border":"#e5e7eb", "hover":"rgba(51, 51, 51, 0.04)", "selected":"rgba(50, 111, 209, 0.08)"},
+    "dark": {"background":"#171717", "card":"#262626", "surface":"#262626", "foreground":"#e5e5e5", "muted-foreground":"#a3a3a3", "primary":"#5b97f7", "primary-foreground":"#000000", "secondary":"#e5e5e5", "border":"#404040", "hover":"rgba(229, 229, 229, 0.08)", "selected":"rgba(91, 151, 247, 0.16)"}
+  },
+  {
+    "id": "violet-bloom",
+    "name": "Violet Bloom",
+    "light": {"background":"#fdfdfd", "card":"#fdfdfd", "surface":"#fcfcfc", "foreground":"#000000", "muted-foreground":"#525252", "primary":"#7033ff", "primary-foreground":"#ffffff", "secondary":"#080808", "border":"#e7e7ee", "hover":"rgba(0, 0, 0, 0.04)", "selected":"rgba(112, 51, 255, 0.08)"},
+    "dark": {"background":"#1a1b1e", "card":"#222327", "surface":"#222327", "foreground":"#f0f0f0", "muted-foreground":"#a0a0a0", "primary":"#a37cff", "primary-foreground":"#000000", "secondary":"#f0f0f0", "border":"#33353a", "hover":"rgba(240, 240, 240, 0.08)", "selected":"rgba(163, 124, 255, 0.16)"}
+  },
+  {
+    "id": "t3-chat",
+    "name": "T3 Chat",
+    "light": {"background":"#faf5fa", "card":"#faf5fa", "surface":"#ffffff", "foreground":"#501854", "muted-foreground":"#834588", "primary":"#a84370", "primary-foreground":"#ffffff", "secondary":"#77347c", "border":"#efbdeb", "hover":"rgba(80, 24, 84, 0.04)", "selected":"rgba(168, 67, 112, 0.08)"},
+    "dark": {"background":"#221d27", "card":"#2c2632", "surface":"#100a0e", "foreground":"#d2c4de", "muted-foreground":"#c2b6cf", "primary":"#d281a6", "primary-foreground":"#000000", "secondary":"#d4c7e1", "border":"#3b3237", "hover":"rgba(210, 196, 222, 0.08)", "selected":"rgba(210, 129, 166, 0.16)"}
+  },
+  {
+    "id": "twitter",
+    "name": "Twitter",
+    "light": {"background":"#ffffff", "card":"#f7f8f8", "surface":"#ffffff", "foreground":"#0f1419", "muted-foreground":"#0f1419", "primary":"#1672b0", "primary-foreground":"#ffffff", "secondary":"#6d6d6d", "border":"#e1eaef", "hover":"rgba(15, 20, 25, 0.04)", "selected":"rgba(22, 114, 176, 0.08)"},
+    "dark": {"background":"#000000", "card":"#17181c", "surface":"#000000", "foreground":"#e7e9ea", "muted-foreground":"#7f8386", "primary":"#1c9cf0", "primary-foreground":"#000000", "secondary":"#878a8c", "border":"#242628", "hover":"rgba(231, 233, 234, 0.08)", "selected":"rgba(28, 156, 240, 0.16)"}
+  },
+  {
+    "id": "mocha-mousse",
+    "name": "Mocha Mousse",
+    "light": {"background":"#f1f0e5", "card":"#f1f0e5", "surface":"#ffffff", "foreground":"#56453f", "muted-foreground":"#886359", "primary":"#846051", "primary-foreground":"#ffffff", "secondary":"#686868", "border":"#baab92", "hover":"rgba(86, 69, 63, 0.04)", "selected":"rgba(132, 96, 81, 0.08)"},
+    "dark": {"background":"#2d2521", "card":"#3c332e", "surface":"#3c332e", "foreground":"#f1f0e5", "muted-foreground":"#c5aa9b", "primary":"#c6a48f", "primary-foreground":"#2d2521", "secondary":"#f1f0e5", "border":"#56453f", "hover":"rgba(241, 240, 229, 0.08)", "selected":"rgba(198, 164, 143, 0.16)"}
+  },
+  {
+    "id": "bubblegum",
+    "name": "Bubblegum",
+    "light": {"background":"#f6e6ee", "card":"#fdedc9", "surface":"#ffffff", "foreground":"#5b5b5b", "muted-foreground":"#686868", "primary":"#a53f7a", "primary-foreground":"#ffffff", "secondary":"#333333", "border":"#d04f99", "hover":"rgba(91, 91, 91, 0.04)", "selected":"rgba(165, 63, 122, 0.08)"},
+    "dark": {"background":"#12242e", "card":"#1c2e38", "surface":"#1c2e38", "foreground":"#f3e3ea", "muted-foreground":"#e4a2b1", "primary":"#fbe2a7", "primary-foreground":"#12242e", "secondary":"#98a0a4", "border":"#324859", "hover":"rgba(243, 227, 234, 0.08)", "selected":"rgba(251, 226, 167, 0.16)"}
+  },
+  {
+    "id": "amethyst-haze",
+    "name": "Amethyst Haze",
+    "light": {"background":"#f8f7fa", "card":"#ffffff", "surface":"#ffffff", "foreground":"#3d3c4f", "muted-foreground":"#6b6880", "primary":"#756691", "primary-foreground":"#f8f7fa", "secondary":"#3d3c4f", "border":"#cec9d9", "hover":"rgba(61, 60, 79, 0.04)", "selected":"rgba(117, 102, 145, 0.08)"},
+    "dark": {"background":"#1a1823", "card":"#232030", "surface":"#232030", "foreground":"#e0ddef", "muted-foreground":"#a09aad", "primary":"#a995c9", "primary-foreground":"#1a1823", "secondary":"#e0ddef", "border":"#302c40", "hover":"rgba(224, 221, 239, 0.08)", "selected":"rgba(169, 149, 201, 0.16)"}
+  },
+  {
+    "id": "notebook",
+    "name": "Notebook",
+    "light": {"background":"#f9f9f9", "card":"#ffffff", "surface":"#ffffff", "foreground":"#3a3a3a", "muted-foreground":"#505050", "primary":"#606060", "primary-foreground":"#f0f0f0", "secondary":"#3a3a3a", "border":"#747272", "hover":"rgba(58, 58, 58, 0.04)", "selected":"rgba(96, 96, 96, 0.08)"},
+    "dark": {"background":"#2b2b2b", "card":"#333333", "surface":"#333333", "foreground":"#dcdcdc", "muted-foreground":"#a0a0a0", "primary":"#b0b0b0", "primary-foreground":"#2b2b2b", "secondary":"#c0c0c0", "border":"#4f4f4f", "hover":"rgba(220, 220, 220, 0.08)", "selected":"rgba(176, 176, 176, 0.16)"}
+  },
+  {
+    "id": "doom-64",
+    "name": "Doom 64",
+    "light": {"background":"#cccccc", "card":"#b0b0b0", "surface":"#b0b0b0", "foreground":"#1f1f1f", "muted-foreground":"#424242", "primary":"#7d1313", "primary-foreground":"#ffffff", "secondary":"#3e3e3e", "border":"#505050", "hover":"rgba(31, 31, 31, 0.04)", "selected":"rgba(125, 19, 19, 0.08)"},
+    "dark": {"background":"#1a1a1a", "card":"#2a2a2a", "surface":"#2a2a2a", "foreground":"#e0e0e0", "muted-foreground":"#a0a0a0", "primary":"#ed7976", "primary-foreground":"#000000", "secondary":"#9c9c9c", "border":"#4a4a4a", "hover":"rgba(224, 224, 224, 0.08)", "selected":"rgba(237, 121, 118, 0.16)"}
+  },
+  {
+    "id": "catppuccin",
+    "name": "Catppuccin",
+    "light": {"background":"#eff1f5", "card":"#ffffff", "surface":"#ccd0da", "foreground":"#4c4f69", "muted-foreground":"#555769", "primary":"#6d2ec0", "primary-foreground":"#ffffff", "secondary":"#4c4f69", "border":"#bcc0cc", "hover":"rgba(76, 79, 105, 0.04)", "selected":"rgba(109, 46, 192, 0.08)"},
+    "dark": {"background":"#181825", "card":"#1e1e2e", "surface":"#45475a", "foreground":"#cdd6f4", "muted-foreground":"#b1b8cf", "primary":"#d8bbf9", "primary-foreground":"#1e1e2e", "secondary":"#cdd6f4", "border":"#313244", "hover":"rgba(205, 214, 244, 0.08)", "selected":"rgba(216, 187, 249, 0.16)"}
+  },
+  {
+    "id": "graphite",
+    "name": "Graphite",
+    "light": {"background":"#f0f0f0", "card":"#f5f5f5", "surface":"#f5f5f5", "foreground":"#333333", "muted-foreground":"#666666", "primary":"#606060", "primary-foreground":"#ffffff", "secondary":"#333333", "border":"#d0d0d0", "hover":"rgba(51, 51, 51, 0.04)", "selected":"rgba(96, 96, 96, 0.08)"},
+    "dark": {"background":"#1a1a1a", "card":"#202020", "surface":"#202020", "foreground":"#d9d9d9", "muted-foreground":"#898989", "primary":"#a0a0a0", "primary-foreground":"#1a1a1a", "secondary":"#d9d9d9", "border":"#353535", "hover":"rgba(217, 217, 217, 0.08)", "selected":"rgba(160, 160, 160, 0.16)"}
+  },
+  {
+    "id": "perpetuity",
+    "name": "Perpetuity",
+    "light": {"background":"#e8f0f0", "card":"#f2f7f7", "surface":"#f2f7f7", "foreground":"#0a4a55", "muted-foreground":"#3e7377", "primary":"#05737a", "primary-foreground":"#ffffff", "secondary":"#0a4a55", "border":"#cde0e2", "hover":"rgba(10, 74, 85, 0.04)", "selected":"rgba(5, 115, 122, 0.08)"},
+    "dark": {"background":"#0a1a20", "card":"#0c2025", "surface":"#0c2025", "foreground":"#4de8e8", "muted-foreground":"#36a5a5", "primary":"#4de8e8", "primary-foreground":"#0a1a20", "secondary":"#4de8e8", "border":"#164955", "hover":"rgba(77, 232, 232, 0.08)", "selected":"rgba(77, 232, 232, 0.16)"}
+  },
+  {
+    "id": "kodama-grove",
+    "name": "Kodama Grove",
+    "light": {"background":"#e4d7b0", "card":"#e7dbbf", "surface":"#f3ead2", "foreground":"#5c4b3e", "muted-foreground":"#665b52", "primary":"#545e2f", "primary-foreground":"#fdfbf6", "secondary":"#5c4b3e", "border":"#b19681", "hover":"rgba(92, 75, 62, 0.04)", "selected":"rgba(84, 94, 47, 0.08)"},
+    "dark": {"background":"#3a3529", "card":"#413c33", "surface":"#413c33", "foreground":"#ede4d4", "muted-foreground":"#afa79e", "primary":"#aaba9f", "primary-foreground":"#2a2521", "secondary":"#ede4d4", "border":"#5a5345", "hover":"rgba(237, 228, 212, 0.08)", "selected":"rgba(170, 186, 159, 0.16)"}
+  },
+  {
+    "id": "cosmic-night",
+    "name": "Cosmic Night",
+    "light": {"background":"#f5f5ff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#2a2a4a", "muted-foreground":"#6c6c8a", "primary":"#6e56cf", "primary-foreground":"#ffffff", "secondary":"#4a4080", "border":"#e0e0f0", "hover":"rgba(42, 42, 74, 0.04)", "selected":"rgba(110, 86, 207, 0.08)"},
+    "dark": {"background":"#0f0f1a", "card":"#1a1a2e", "surface":"#1a1a2e", "foreground":"#e2e2f5", "muted-foreground":"#a0a0c0", "primary":"#a48fff", "primary-foreground":"#0f0f1a", "secondary":"#c4c2ff", "border":"#303052", "hover":"rgba(226, 226, 245, 0.08)", "selected":"rgba(164, 143, 255, 0.16)"}
+  },
+  {
+    "id": "tangerine",
+    "name": "Tangerine",
+    "light": {"background":"#e8ebed", "card":"#ffffff", "surface":"#ffffff", "foreground":"#333333", "muted-foreground":"#626976", "primary":"#a9462a", "primary-foreground":"#ffffff", "secondary":"#4b5563", "border":"#dcdfe2", "hover":"rgba(51, 51, 51, 0.04)", "selected":"rgba(169, 70, 42, 0.08)"},
+    "dark": {"background":"#1c2433", "card":"#2a3040", "surface":"#262b38", "foreground":"#e5e5e5", "muted-foreground":"#a3a3a3", "primary":"#e98a6f", "primary-foreground":"#000000", "secondary":"#e5e5e5", "border":"#3d4354", "hover":"rgba(229, 229, 229, 0.08)", "selected":"rgba(233, 138, 111, 0.16)"}
+  },
+  {
+    "id": "quantum-rose",
+    "name": "Quantum Rose",
+    "light": {"background":"#fff0f8", "card":"#fff7fc", "surface":"#fff7fc", "foreground":"#91185c", "muted-foreground":"#ba407f", "primary":"#ce056e", "primary-foreground":"#ffffff", "secondary":"#91185c", "border":"#ffc7e6", "hover":"rgba(145, 24, 92, 0.04)", "selected":"rgba(206, 5, 110, 0.08)"},
+    "dark": {"background":"#1a0922", "card":"#2a1435", "surface":"#2a1435", "foreground":"#ffb3ff", "muted-foreground":"#d67ad6", "primary":"#ff6bef", "primary-foreground":"#180518", "secondary":"#ffb3ff", "border":"#4a1b5f", "hover":"rgba(255, 179, 255, 0.08)", "selected":"rgba(255, 107, 239, 0.16)"}
+  },
+  {
+    "id": "nature",
+    "name": "Nature",
+    "light": {"background":"#f8f5f0", "card":"#f8f5f0", "surface":"#f8f5f0", "foreground":"#3e2723", "muted-foreground":"#6d4c41", "primary":"#2d7a31", "primary-foreground":"#ffffff", "secondary":"#1b5e20", "border":"#e0d6c9", "hover":"rgba(62, 39, 35, 0.04)", "selected":"rgba(45, 122, 49, 0.08)"},
+    "dark": {"background":"#1c2a1f", "card":"#2d3a2e", "surface":"#2d3a2e", "foreground":"#f0ebe5", "muted-foreground":"#d7cfc4", "primary":"#6fbf72", "primary-foreground":"#0a1f0c", "secondary":"#d7e0d6", "border":"#3e4a3d", "hover":"rgba(240, 235, 229, 0.08)", "selected":"rgba(111, 191, 114, 0.16)"}
+  },
+  {
+    "id": "bold-tech",
+    "name": "Bold Tech",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#312e81", "muted-foreground":"#7c3aed", "primary":"#8055e3", "primary-foreground":"#ffffff", "secondary":"#4338ca", "border":"#e0e7ff", "hover":"rgba(49, 46, 129, 0.04)", "selected":"rgba(128, 85, 227, 0.08)"},
+    "dark": {"background":"#0f172a", "card":"#1e1b4b", "surface":"#1e1b4b", "foreground":"#e0e7ff", "muted-foreground":"#c4b5fd", "primary":"#a27df8", "primary-foreground":"#000000", "secondary":"#e0e7ff", "border":"#2e1065", "hover":"rgba(224, 231, 255, 0.08)", "selected":"rgba(162, 125, 248, 0.16)"}
+  },
+  {
+    "id": "elegant-luxury",
+    "name": "Elegant Luxury",
+    "light": {"background":"#faf7f5", "card":"#faf7f5", "surface":"#faf7f5", "foreground":"#1a1a1a", "muted-foreground":"#57534e", "primary":"#9b2c2c", "primary-foreground":"#ffffff", "secondary":"#805500", "border":"#f5e8d2", "hover":"rgba(26, 26, 26, 0.04)", "selected":"rgba(155, 44, 44, 0.08)"},
+    "dark": {"background":"#1c1917", "card":"#292524", "surface":"#292524", "foreground":"#f5f5f4", "muted-foreground":"#d6d3d1", "primary":"#d77e7e", "primary-foreground":"#000000", "secondary":"#fef3c7", "border":"#44403c", "hover":"rgba(245, 245, 244, 0.08)", "selected":"rgba(215, 126, 126, 0.16)"}
+  },
+  {
+    "id": "amber-minimal",
+    "name": "Amber Minimal",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#262626", "muted-foreground":"#6b7280", "primary":"#9d6607", "primary-foreground":"#ffffff", "secondary":"#4b5563", "border":"#e5e7eb", "hover":"rgba(38, 38, 38, 0.04)", "selected":"rgba(157, 102, 7, 0.08)"},
+    "dark": {"background":"#171717", "card":"#262626", "surface":"#262626", "foreground":"#e5e5e5", "muted-foreground":"#a3a3a3", "primary":"#f59e0b", "primary-foreground":"#000000", "secondary":"#e5e5e5", "border":"#404040", "hover":"rgba(229, 229, 229, 0.08)", "selected":"rgba(245, 158, 11, 0.16)"}
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "light": {"background":"#fcfcfc", "card":"#fcfcfc", "surface":"#fcfcfc", "foreground":"#171717", "muted-foreground":"#202020", "primary":"#3e7b5e", "primary-foreground":"#ffffff", "secondary":"#171717", "border":"#dfdfdf", "hover":"rgba(23, 23, 23, 0.04)", "selected":"rgba(62, 123, 94, 0.08)"},
+    "dark": {"background":"#121212", "card":"#171717", "surface":"#242424", "foreground":"#e2e8f0", "muted-foreground":"#a2a2a2", "primary":"#66a188", "primary-foreground":"#000000", "secondary":"#fafafa", "border":"#292929", "hover":"rgba(226, 232, 240, 0.08)", "selected":"rgba(102, 161, 136, 0.16)"}
+  },
+  {
+    "id": "neo-brutalism",
+    "name": "Neo Brutalism",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#000000", "muted-foreground":"#333333", "primary":"#d82b2b", "primary-foreground":"#ffffff", "secondary":"#000000", "border":"#000000", "hover":"rgba(0, 0, 0, 0.04)", "selected":"rgba(216, 43, 43, 0.08)"},
+    "dark": {"background":"#000000", "card":"#333333", "surface":"#333333", "foreground":"#ffffff", "muted-foreground":"#cccccc", "primary":"#ff8181", "primary-foreground":"#000000", "secondary":"#a8a8a8", "border":"#ffffff", "hover":"rgba(255, 255, 255, 0.08)", "selected":"rgba(255, 129, 129, 0.16)"}
+  },
+  {
+    "id": "solar-dusk",
+    "name": "Solar Dusk",
+    "light": {"background":"#fdfbf7", "card":"#f8f4ee", "surface":"#f8f4ee", "foreground":"#4a3b33", "muted-foreground":"#746d69", "primary":"#ad5009", "primary-foreground":"#ffffff", "secondary":"#57534e", "border":"#e4d9bc", "hover":"rgba(74, 59, 51, 0.04)", "selected":"rgba(173, 80, 9, 0.08)"},
+    "dark": {"background":"#1c1917", "card":"#292524", "surface":"#292524", "foreground":"#f5f5f4", "muted-foreground":"#a8a29e", "primary":"#f97316", "primary-foreground":"#000000", "secondary":"#e7e5e4", "border":"#44403c", "hover":"rgba(245, 245, 244, 0.08)", "selected":"rgba(249, 115, 22, 0.16)"}
+  },
+  {
+    "id": "claymorphism",
+    "name": "Claymorphism",
+    "light": {"background":"#e7e5e4", "card":"#f5f5f4", "surface":"#f5f5f4", "foreground":"#1e293b", "muted-foreground":"#5f6672", "primary":"#5254c6", "primary-foreground":"#ffffff", "secondary":"#4b5563", "border":"#d6d3d1", "hover":"rgba(30, 41, 59, 0.04)", "selected":"rgba(82, 84, 198, 0.08)"},
+    "dark": {"background":"#1e1b18", "card":"#2c2825", "surface":"#2c2825", "foreground":"#e2e8f0", "muted-foreground":"#9ca3af", "primary":"#8792f8", "primary-foreground":"#1e1b18", "secondary":"#d1d5db", "border":"#3a3633", "hover":"rgba(226, 232, 240, 0.08)", "selected":"rgba(135, 146, 248, 0.16)"}
+  },
+  {
+    "id": "cyberpunk",
+    "name": "Cyberpunk",
+    "light": {"background":"#f8f9fa", "card":"#ffffff", "surface":"#ffffff", "foreground":"#0c0c1d", "muted-foreground":"#0c0c1d", "primary":"#cb009f", "primary-foreground":"#ffffff", "secondary":"#0c0c1d", "border":"#dfe6e9", "hover":"rgba(12, 12, 29, 0.04)", "selected":"rgba(203, 0, 159, 0.08)"},
+    "dark": {"background":"#0c0c1d", "card":"#1e1e3f", "surface":"#1e1e3f", "foreground":"#eceff4", "muted-foreground":"#8388a8", "primary":"#ff2dd2", "primary-foreground":"#000000", "secondary":"#eceff4", "border":"#2e2e5e", "hover":"rgba(236, 239, 244, 0.08)", "selected":"rgba(255, 45, 210, 0.16)"}
+  },
+  {
+    "id": "pastel-dreams",
+    "name": "Pastel Dreams",
+    "light": {"background":"#f7f3f9", "card":"#ffffff", "surface":"#ffffff", "foreground":"#374151", "muted-foreground":"#686f7d", "primary":"#735fab", "primary-foreground":"#ffffff", "secondary":"#4b5563", "border":"#e9d8fd", "hover":"rgba(55, 65, 81, 0.04)", "selected":"rgba(115, 95, 171, 0.08)"},
+    "dark": {"background":"#1c1917", "card":"#2d2535", "surface":"#2d2535", "foreground":"#e0e7ff", "muted-foreground":"#9ca3af", "primary":"#c0aafd", "primary-foreground":"#1c1917", "secondary":"#d1d5db", "border":"#3f324a", "hover":"rgba(224, 231, 255, 0.08)", "selected":"rgba(192, 170, 253, 0.16)"}
+  },
+  {
+    "id": "clean-slate",
+    "name": "Clean Slate",
+    "light": {"background":"#f8fafc", "card":"#ffffff", "surface":"#ffffff", "foreground":"#1e293b", "muted-foreground":"#6b7280", "primary":"#5c5edf", "primary-foreground":"#ffffff", "secondary":"#374151", "border":"#d1d5db", "hover":"rgba(30, 41, 59, 0.04)", "selected":"rgba(92, 94, 223, 0.08)"},
+    "dark": {"background":"#0f172a", "card":"#1e293b", "surface":"#1e293b", "foreground":"#e2e8f0", "muted-foreground":"#9ca3af", "primary":"#8792f8", "primary-foreground":"#0f172a", "secondary":"#d1d5db", "border":"#4b5563", "hover":"rgba(226, 232, 240, 0.08)", "selected":"rgba(135, 146, 248, 0.16)"}
+  },
+  {
+    "id": "caffeine",
+    "name": "Caffeine",
+    "light": {"background":"#f9f9f9", "card":"#fcfcfc", "surface":"#fcfcfc", "foreground":"#202020", "muted-foreground":"#646464", "primary":"#644a40", "primary-foreground":"#ffffff", "secondary":"#582d1d", "border":"#d8d8d8", "hover":"rgba(32, 32, 32, 0.04)", "selected":"rgba(100, 74, 64, 0.08)"},
+    "dark": {"background":"#111111", "card":"#191919", "surface":"#191919", "foreground":"#eeeeee", "muted-foreground":"#b4b4b4", "primary":"#ffe0c2", "primary-foreground":"#081a1b", "secondary":"#ffe0c2", "border":"#201e18", "hover":"rgba(238, 238, 238, 0.08)", "selected":"rgba(255, 224, 194, 0.16)"}
+  },
+  {
+    "id": "ocean-breeze",
+    "name": "Ocean Breeze",
+    "light": {"background":"#f0f8ff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#374151", "muted-foreground":"#6a707e", "primary":"#167d3c", "primary-foreground":"#ffffff", "secondary":"#4b5563", "border":"#e5e7eb", "hover":"rgba(55, 65, 81, 0.04)", "selected":"rgba(22, 125, 60, 0.08)"},
+    "dark": {"background":"#0f172a", "card":"#1e293b", "surface":"#1e293b", "foreground":"#d1d5db", "muted-foreground":"#8b919b", "primary":"#34d399", "primary-foreground":"#0f172a", "secondary":"#a1a1aa", "border":"#4b5563", "hover":"rgba(209, 213, 219, 0.08)", "selected":"rgba(52, 211, 153, 0.16)"}
+  },
+  {
+    "id": "retro-arcade",
+    "name": "Retro Arcade",
+    "light": {"background":"#fdf6e3", "card":"#eee8d5", "surface":"#eee8d5", "foreground":"#073642", "muted-foreground":"#073642", "primary":"#b32e6e", "primary-foreground":"#ffffff", "secondary":"#646464", "border":"#839496", "hover":"rgba(7, 54, 66, 0.04)", "selected":"rgba(179, 46, 110, 0.08)"},
+    "dark": {"background":"#002b36", "card":"#073642", "surface":"#073642", "foreground":"#93a1a1", "muted-foreground":"#93a1a1", "primary":"#e484b2", "primary-foreground":"#000000", "secondary":"#ffffff", "border":"#586e75", "hover":"rgba(147, 161, 161, 0.08)", "selected":"rgba(228, 132, 178, 0.16)"}
+  },
+  {
+    "id": "midnight-bloom",
+    "name": "Midnight Bloom",
+    "light": {"background":"#f9f9f9", "card":"#ffffff", "surface":"#ffffff", "foreground":"#333333", "muted-foreground":"#6e6e6e", "primary":"#6959e1", "primary-foreground":"#ffffff", "secondary":"#333333", "border":"#d4d4d4", "hover":"rgba(51, 51, 51, 0.04)", "selected":"rgba(105, 89, 225, 0.08)"},
+    "dark": {"background":"#1a1d23", "card":"#2f3436", "surface":"#2f3436", "foreground":"#e5e5e5", "muted-foreground":"#a3a3a3", "primary":"#a79ef1", "primary-foreground":"#000000", "secondary":"#e5e5e5", "border":"#444444", "hover":"rgba(229, 229, 229, 0.08)", "selected":"rgba(167, 158, 241, 0.16)"}
+  },
+  {
+    "id": "candyland",
+    "name": "Candyland",
+    "light": {"background":"#f7f9fa", "card":"#ffffff", "surface":"#ffffff", "foreground":"#333333", "muted-foreground":"#6e6e6e", "primary":"#87656b", "primary-foreground":"#ffffff", "secondary":"#000000", "border":"#d4d4d4", "hover":"rgba(51, 51, 51, 0.04)", "selected":"rgba(135, 101, 107, 0.08)"},
+    "dark": {"background":"#1a1d23", "card":"#2f3436", "surface":"#2f3436", "foreground":"#e5e5e5", "muted-foreground":"#a3a3a3", "primary":"#ff99cc", "primary-foreground":"#000000", "secondary":"#a8a8a8", "border":"#444444", "hover":"rgba(229, 229, 229, 0.08)", "selected":"rgba(255, 153, 204, 0.16)"}
+  },
+  {
+    "id": "northern-lights",
+    "name": "Northern Lights",
+    "light": {"background":"#f9f9fa", "card":"#ffffff", "surface":"#ffffff", "foreground":"#333333", "muted-foreground":"#6e6e6e", "primary":"#277d43", "primary-foreground":"#ffffff", "secondary":"#6d6d6d", "border":"#d4d4d4", "hover":"rgba(51, 51, 51, 0.04)", "selected":"rgba(39, 125, 67, 0.08)"},
+    "dark": {"background":"#1a1d23", "card":"#2f3436", "surface":"#2f3436", "foreground":"#e5e5e5", "muted-foreground":"#a3a3a3", "primary":"#5fbb7d", "primary-foreground":"#000000", "secondary":"#e5e5e5", "border":"#444444", "hover":"rgba(229, 229, 229, 0.08)", "selected":"rgba(95, 187, 125, 0.16)"}
+  },
+  {
+    "id": "vintage-paper",
+    "name": "Vintage Paper",
+    "light": {"background":"#f5f1e6", "card":"#fffcf5", "surface":"#fffcf5", "foreground":"#4a3f35", "muted-foreground":"#7b6a55", "primary":"#846241", "primary-foreground":"#ffffff", "secondary":"#5c4d3f", "border":"#dbd0ba", "hover":"rgba(74, 63, 53, 0.04)", "selected":"rgba(132, 98, 65, 0.08)"},
+    "dark": {"background":"#2d2621", "card":"#3a322c", "surface":"#3a322c", "foreground":"#ece5d8", "muted-foreground":"#c5bcac", "primary":"#c2a384", "primary-foreground":"#2d2621", "secondary":"#ece5d8", "border":"#4a4039", "hover":"rgba(236, 229, 216, 0.08)", "selected":"rgba(194, 163, 132, 0.16)"}
+  },
+  {
+    "id": "sunset-horizon",
+    "name": "Sunset Horizon",
+    "light": {"background":"#fff9f5", "card":"#ffffff", "surface":"#ffffff", "foreground":"#3d3436", "muted-foreground":"#77716c", "primary":"#ac5540", "primary-foreground":"#ffffff", "secondary":"#b0523f", "border":"#ffe0d6", "hover":"rgba(61, 52, 54, 0.04)", "selected":"rgba(172, 85, 64, 0.08)"},
+    "dark": {"background":"#2a2024", "card":"#392f35", "surface":"#392f35", "foreground":"#f2e9e4", "muted-foreground":"#d7c6bc", "primary":"#ff8263", "primary-foreground":"#000000", "secondary":"#f2e9e4", "border":"#463a41", "hover":"rgba(242, 233, 228, 0.08)", "selected":"rgba(255, 130, 99, 0.16)"}
+  },
+  {
+    "id": "starry-night",
+    "name": "Starry Night",
+    "light": {"background":"#f5f7fa", "card":"#e3eaf2", "surface":"#fffbe6", "foreground":"#1a2238", "muted-foreground":"#3a5ba0", "primary":"#3a5ba0", "primary-foreground":"#fffbe6", "secondary":"#1a2238", "border":"#b0b8c1", "hover":"rgba(26, 34, 56, 0.04)", "selected":"rgba(58, 91, 160, 0.08)"},
+    "dark": {"background":"#181a24", "card":"#23243a", "surface":"#23243a", "foreground":"#e6eaf3", "muted-foreground":"#818fa6", "primary":"#8398c3", "primary-foreground":"#000000", "secondary":"#9697a1", "border":"#2d2e3e", "hover":"rgba(230, 234, 243, 0.08)", "selected":"rgba(131, 152, 195, 0.16)"}
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "light": {"background":"#faf9f5", "card":"#faf9f5", "surface":"#ffffff", "foreground":"#3d3929", "muted-foreground":"#72716d", "primary":"#ab5538", "primary-foreground":"#ffffff", "secondary":"#535146", "border":"#dad9d4", "hover":"rgba(61, 57, 41, 0.04)", "selected":"rgba(171, 85, 56, 0.08)"},
+    "dark": {"background":"#262624", "card":"#262624", "surface":"#30302e", "foreground":"#c3c0b6", "muted-foreground":"#b7b5a9", "primary":"#e09075", "primary-foreground":"#000000", "secondary":"#a4a4a3", "border":"#3e3e38", "hover":"rgba(195, 192, 182, 0.08)", "selected":"rgba(224, 144, 117, 0.16)"}
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "light": {"background":"#fcfcfc", "card":"#ffffff", "surface":"#fcfcfc", "foreground":"#000000", "muted-foreground":"#525252", "primary":"#000000", "primary-foreground":"#ffffff", "secondary":"#000000", "border":"#e4e4e4", "hover":"rgba(0, 0, 0, 0.04)", "selected":"rgba(0, 0, 0, 0.08)"},
+    "dark": {"background":"#000000", "card":"#090909", "surface":"#121212", "foreground":"#ffffff", "muted-foreground":"#a4a4a4", "primary":"#ffffff", "primary-foreground":"#000000", "secondary":"#ffffff", "border":"#242424", "hover":"rgba(255, 255, 255, 0.08)", "selected":"rgba(255, 255, 255, 0.16)"}
+  },
+  {
+    "id": "darkmatter",
+    "name": "Darkmatter",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#111827", "muted-foreground":"#6b7280", "primary":"#a95e34", "primary-foreground":"#ffffff", "secondary":"#717171", "border":"#e5e7eb", "hover":"rgba(17, 24, 39, 0.04)", "selected":"rgba(169, 94, 52, 0.08)"},
+    "dark": {"background":"#121113", "card":"#121212", "surface":"#121113", "foreground":"#c1c1c1", "muted-foreground":"#888888", "primary":"#e78a53", "primary-foreground":"#121113", "secondary":"#848485", "border":"#222222", "hover":"rgba(193, 193, 193, 0.08)", "selected":"rgba(231, 138, 83, 0.16)"}
+  },
+  {
+    "id": "mono",
+    "name": "Mono",
+    "light": {"background":"#ffffff", "card":"#ffffff", "surface":"#ffffff", "foreground":"#0a0a0a", "muted-foreground":"#717171", "primary":"#717171", "primary-foreground":"#fafafa", "secondary":"#171717", "border":"#e5e5e5", "hover":"rgba(10, 10, 10, 0.04)", "selected":"rgba(113, 113, 113, 0.08)"},
+    "dark": {"background":"#0a0a0a", "card":"#191919", "surface":"#262626", "foreground":"#fafafa", "muted-foreground":"#a1a1a1", "primary":"#989898", "primary-foreground":"#000000", "secondary":"#fafafa", "border":"#383838", "hover":"rgba(250, 250, 250, 0.08)", "selected":"rgba(152, 152, 152, 0.16)"}
+  },
+  {
+    "id": "soft-pop",
+    "name": "Soft Pop",
+    "light": {"background":"#f7f9f3", "card":"#ffffff", "surface":"#ffffff", "foreground":"#000000", "muted-foreground":"#333333", "primary":"#4f46e5", "primary-foreground":"#ffffff", "secondary":"#6d6d6d", "border":"#000000", "hover":"rgba(0, 0, 0, 0.04)", "selected":"rgba(79, 70, 229, 0.08)"},
+    "dark": {"background":"#000000", "card":"#1a212b", "surface":"#1a212b", "foreground":"#ffffff", "muted-foreground":"#cccccc", "primary":"#818cf8", "primary-foreground":"#000000", "secondary":"#929292", "border":"#545454", "hover":"rgba(255, 255, 255, 0.08)", "selected":"rgba(129, 140, 248, 0.16)"}
+  },
+  {
+    "id": "sage-garden",
+    "name": "Sage Garden",
+    "light": {"background":"#f8f7f4", "card":"#ffffff", "surface":"#ffffff", "foreground":"#1a1f2e", "muted-foreground":"#6a707e", "primary":"#617166", "primary-foreground":"#ffffff", "secondary":"#1a1f2e", "border":"#e8e6e1", "hover":"rgba(26, 31, 46, 0.04)", "selected":"rgba(97, 113, 102, 0.08)"},
+    "dark": {"background":"#0a0a0a", "card":"#121212", "surface":"#121212", "foreground":"#f5f5f5", "muted-foreground":"#a0a0a0", "primary":"#7c9082", "primary-foreground":"#000000", "secondary":"#f5f5f5", "border":"#2a2a2a", "hover":"rgba(245, 245, 245, 0.08)", "selected":"rgba(124, 144, 130, 0.16)"}
+  }
+]
