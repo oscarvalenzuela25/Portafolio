@@ -1,4 +1,6 @@
 import { type FC } from 'react';
+import type { PortfolioLanguage } from 'src/i18n/portfolio';
+import { catalogMessages } from '../../catalogMessages';
 import usePagination from './hooks/usePagination';
 import classNames from 'classnames';
 import './styles.css';
@@ -6,6 +8,7 @@ import ChevronLeftIcon from '@icons/ChevronLeftIcon';
 import ChevronRightIcon from '@icons/ChevronRightIcon';
 
 type Props = {
+  language: PortfolioLanguage;
   currentPage: number;
   totalItems: number;
   itemsPerPage: number;
@@ -14,12 +17,14 @@ type Props = {
 };
 
 const Paginate: FC<Props> = ({
+  language,
   currentPage,
   totalItems,
   itemsPerPage,
   handleChangePage,
   handleChangeItemsPerPage,
 }) => {
+  const copy = catalogMessages[language];
   const {
     arrayItemsPerPage,
     disabledFirstItem,
@@ -34,18 +39,18 @@ const Paginate: FC<Props> = ({
   });
 
   return (
-    <nav className="pagination-container-root" aria-label="Paginación de proyectos">
+    <nav className="pagination-container-root" aria-label={copy.pagination}>
       <div className="pagination-container">
         <button
           type="button"
           className={classNames('pagination-item', {
             'pagination-item--disabled': disabledFirstItem,
           })}
-          aria-label="Página anterior"
+          aria-label={copy.previousPage}
           disabled={disabledFirstItem}
           onClick={() => handleChangePageFirstItem(handleChangePage)}
         >
-          <ChevronLeftIcon color={disabledFirstItem ? 'secondaryText' : 'primaryText'} />
+          <ChevronLeftIcon styles={{ color: 'currentColor' }} />
         </button>
         {arrayPage.map(page => (
           <button
@@ -54,7 +59,7 @@ const Paginate: FC<Props> = ({
               'pagination-item--active': Number(currentPage) === Number(page),
             })}
             key={page}
-            aria-label={`Ir a la página ${page}`}
+            aria-label={copy.goToPage(page)}
             aria-current={Number(currentPage) === Number(page) ? 'page' : undefined}
             onClick={() => handleChangePage(page)}
           >
@@ -66,23 +71,23 @@ const Paginate: FC<Props> = ({
           className={classNames('pagination-item', {
             'pagination-item--disabled': disabledLastItem,
           })}
-          aria-label="Página siguiente"
+          aria-label={copy.nextPage}
           disabled={disabledLastItem}
           onClick={() => handleChangePageLastItem(handleChangePage)}
         >
-          <ChevronRightIcon color={disabledLastItem ? 'secondaryText' : 'primaryText'} />
+          <ChevronRightIcon styles={{ color: 'currentColor' }} />
         </button>
       </div>
 
       <div className="items-per-page-control">
         <label className="items-per-page-label" htmlFor="items-per-page">
-          Por página
+          {copy.perPage}
         </label>
         <select
           id="items-per-page"
           name="itemsPerPage"
           className="pagination-item-per-page"
-          aria-label="Cantidad de proyectos por página"
+          aria-label={copy.perPageLabel}
           value={itemsPerPage}
           onChange={e => handleChangeItemsPerPage(Number(e.target.value))}
         >
