@@ -1,9 +1,9 @@
-export const portfolioPaths = {
-  es: '/',
-  en: '/en/',
-} as const;
+export type PortfolioLanguage = 'es' | 'en';
 
-export type PortfolioLanguage = keyof typeof portfolioPaths;
+export const portfolioLanguageParam = 'default-language';
+
+export const portfolioLanguageQuery = (language: PortfolioLanguage) =>
+  `?${portfolioLanguageParam}=${language}`;
 
 export const portfolioMessages = {
   es: {

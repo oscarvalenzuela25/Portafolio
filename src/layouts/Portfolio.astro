@@ -4,15 +4,10 @@ import PortfolioAppearance from './PortfolioAppearance.astro';
 import PortfolioPreferences from '@components/PortfolioPreferences.astro';
 import Projects from 'src/modules/Projects/pages/main/Projects/Projects';
 import projects from '@db/projects.json';
-import { portfolioMessages, portfolioPaths, type PortfolioLanguage } from 'src/i18n/portfolio';
+import { portfolioLanguageParam, portfolioLanguageQuery, portfolioMessages } from 'src/i18n/portfolio';
 import '@styles/home.css';
 
-interface Props {
-  language: PortfolioLanguage;
-}
-
-const { language } = Astro.props;
-const copy = portfolioMessages[language];
+const { es: copy, en: english } = portfolioMessages;
 
 const highlights = [
   { id: 21, name: 'Nodia' },
@@ -20,34 +15,30 @@ const highlights = [
 ] as const;
 ---
 
-<Layout title={copy.title} description={copy.description} language={language}>
-  {Object.entries(portfolioPaths).map(([locale, path]) => (
-    <link slot="head" rel="alternate" hreflang={locale} href={new URL(path, Astro.site)} />
-  ))}
-  <link slot="head" rel="alternate" hreflang="x-default" href={new URL(portfolioPaths.es, Astro.site)} />
+<Layout title={copy.title} description={copy.description}>
   <link slot="head" rel="stylesheet" href="/portfolio-themes.css" />
   <PortfolioAppearance slot="head" />
 
   <div class="portfolio">
-    <a class="portfolio-skip" href="#catalogo">{copy.skip}</a>
+    <a class="portfolio-skip" href="#catalogo" data-en-text={english.skip}>{copy.skip}</a>
     <header class="portfolio-header">
       <div class="portfolio-shell portfolio-header-inner">
-        <a class="portfolio-wordmark" href={portfolioPaths[language]} aria-label={copy.home}>Oscar Valenzuela</a>
-        <nav class="portfolio-nav" aria-label={copy.navigation}>
-          <a href="#casos">{copy.cases}</a>
-          <a href="#catalogo">{copy.projects}</a>
+        <a class="portfolio-wordmark" href="/" data-en-href={`/${portfolioLanguageQuery('en')}`} aria-label={copy.home} data-en-label={english.home}>Oscar Valenzuela</a>
+        <nav class="portfolio-nav" aria-label={copy.navigation} data-en-label={english.navigation}>
+          <a href="#casos" data-en-text={english.cases}>{copy.cases}</a>
+          <a href="#catalogo" data-en-text={english.projects}>{copy.projects}</a>
           <a href="https://github.com/oscarvalenzuela25">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
-        <PortfolioPreferences language={language} />
+        <PortfolioPreferences />
       </div>
     </header>
 
     <main class="portfolio-shell">
       <header class="studies-intro">
-        <h1 id="casos">{copy.heading}</h1>
+        <h1 id="casos" data-en-text={english.heading}>{copy.heading}</h1>
         <div>
-          <p>{copy.intro}</p>
-          <a class="portfolio-link" href="#catalogo">{copy.allProjects} <span aria-hidden="true">↓</span></a>
+          <p data-en-text={english.intro}>{copy.intro}</p>
+          <a class="portfolio-link" href="#catalogo"><span data-en-text={english.allProjects}>{copy.allProjects}</span> <span aria-hidden="true">↓</span></a>
         </div>
       </header>
 
@@ -56,19 +47,20 @@ const highlights = [
         if (!project) return null;
 
         const { context, imageDescription, action, details } = copy.studies[id];
-        const description = language === 'en' ? project.en?.description : project.description;
+        const translated = english.studies[id];
 
         return (
           <article class:list={['study', id === 20 && 'study-reversed']} aria-labelledby={`study-${id}`}>
             <div class="study-summary">
-              <p class="study-category">{context}</p>
+              <p class="study-category" data-en-text={translated.context}>{context}</p>
               <h2 id={`study-${id}`}>{name}</h2>
-              <p class="study-description">{description}</p>
+              <p class="study-description" data-en-text={project.en?.description}>{project.description}</p>
             </div>
             <figure class="study-figure">
               <img
                 src={project.image}
                 alt={imageDescription}
+                data-en-alt={translated.imageDescription}
                 width="1280"
                 height="800"
                 loading={id === 20 ? 'lazy' : 'eager'}
@@ -79,13 +71,20 @@ const highlights = [
             </figure>
             <div class="study-meta">
               <dl>
-                {details.map(([label, value]) => (
-                  <div><dt>{label}</dt><dd>{value}</dd></div>
+                {details.map(([label, value], index) => (
+                  <div>
+                    <dt data-en-text={translated.details[index][0]}>{label}</dt>
+                    <dd data-en-text={translated.details[index][1]}>{value}</dd>
+                  </div>
                 ))}
               </dl>
               <div class="study-actions">
-                <a class="portfolio-link study-demo" href={project.url}>{action} <span aria-hidden="true">↗</span></a>
-                {project.urlRepository && <a class="portfolio-link" href={project.urlRepository} aria-label={copy.sourceFor(name)}>{copy.source} <span aria-hidden="true">↗</span></a>}
+                <a class="portfolio-link study-demo" href={project.url}><span data-en-text={translated.action}>{action}</span> <span aria-hidden="true">↗</span></a>
+                {project.urlRepository && (
+                  <a class="portfolio-link" href={project.urlRepository} aria-label={copy.sourceFor(name)} data-en-label={english.sourceFor(name)}>
+                    <span data-en-text={english.source}>{copy.source}</span> <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
           </article>
@@ -93,8 +92,8 @@ const highlights = [
       })}
 
       <section class="portfolio-catalog studies-catalog" id="catalogo" tabindex="-1" aria-labelledby="studies-catalog">
-        <h2 id="studies-catalog">{copy.allProjects}</h2>
-        <Projects client:only="react" language={language} />
+        <h2 id="studies-catalog" data-en-text={english.allProjects}>{copy.allProjects}</h2>
+        <Projects client:only="react" />
         <noscript><p>{copy.noCatalog}</p></noscript>
       </section>
     </main>
@@ -106,4 +105,52 @@ const highlights = [
       </div>
     </footer>
   </div>
+
+  <script define:vars={{ portfolioLanguageParam }}>
+    const documentRoot = document.documentElement;
+    const portfolio = document.querySelector('.portfolio');
+    const currentLanguage = documentRoot.lang;
+    const languageLinks = portfolio.querySelectorAll('a[data-portfolio-language]');
+
+    function syncLanguageLinks() {
+      for (const link of languageLinks) {
+        const url = new URL(window.location.href);
+        url.searchParams.set(portfolioLanguageParam, link.dataset.portfolioLanguage);
+        link.href = url.href;
+
+        if (link.dataset.portfolioLanguage === currentLanguage) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    syncLanguageLinks();
+    window.addEventListener('hashchange', syncLanguageLinks);
+
+    if (currentLanguage === 'en') {
+      try {
+        for (const element of portfolio.querySelectorAll('[data-en-text]')) {
+          element.textContent = element.getAttribute('data-en-text');
+        }
+
+        const attributes = {
+          'data-en-label': 'aria-label',
+          'data-en-alt': 'alt',
+          'data-en-placeholder': 'placeholder',
+          'data-en-empty-message': 'data-empty-message',
+          'data-en-href': 'href',
+        };
+
+        for (const [source, target] of Object.entries(attributes)) {
+          for (const element of portfolio.querySelectorAll(`[${source}]`)) {
+            element.setAttribute(target, element.getAttribute(source));
+          }
+        }
+      } finally {
+        delete documentRoot.dataset.portfolioTranslation;
+      }
+    }
+  </script>
 </Layout>
