@@ -36,7 +36,7 @@ Gestiona negocios, finanzas y reservas. NodiaAI integra GPT y Gemini en el harne
 
 Editor visual de diagramas entidad-relación del monorepo de Nodia. Usa React, TypeScript, Vite, Material UI y Zustand. Guarda los diagramas en el navegador y exporta el esquema a SQL. [Abrir Nodia DB](https://db.nodia-tools.cv/) · [Código del editor](https://github.com/oscarvalenzuela25/Nodia/tree/development/nodia-db).
 
-![Editor de Nodia DB con un esquema de ejemplo de proyectos, tareas e integrantes.](./public/nodia-db-editor.jpg)
+![Editor de Nodia DB con un esquema de ejemplo de proyectos, tareas e integrantes.](./public/nodia-db-editor.webp)
 
 | Proyecto                   | Qué puedes hacer                                                                    | Enlaces                                                                                                                                                          |
 | -------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |

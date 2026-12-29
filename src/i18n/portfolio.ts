@@ -30,7 +30,7 @@ export const portfolioMessages = {
     studies: {
       21: {
         context: 'Plataforma de gestión',
-        imageDescription: 'Panel del modo demo de Nodia',
+        imageDescription: 'Inicio de la demo de Nodia con el acceso rápido y las tarjetas de productos',
         action: 'Explorar Nodia',
         details: [
           ['Interfaz', 'React, TypeScript y Material UI'],
@@ -40,7 +40,7 @@ export const portfolioMessages = {
       },
       20: {
         context: 'Editor de esquemas',
-        imageDescription: 'Esquema de ejemplo abierto en el editor de Nodia DB',
+        imageDescription: 'Diagrama de proyectos con cuatro tablas relacionadas en Nodia DB',
         action: 'Abrir Nodia DB',
         details: [
           ['Interfaz', 'React, TypeScript y Material UI'],
@@ -74,7 +74,7 @@ export const portfolioMessages = {
     studies: {
       21: {
         context: 'Management platform',
-        imageDescription: 'Nodia dashboard in demo mode',
+        imageDescription: 'Nodia demo home with the shortcut and product cards',
         action: 'Explore Nodia',
         details: [
           ['Interface', 'React, TypeScript, and Material UI'],
@@ -84,7 +84,7 @@ export const portfolioMessages = {
       },
       20: {
         context: 'Schema editor',
-        imageDescription: 'Sample schema open in the Nodia DB editor',
+        imageDescription: 'Project diagram with four related tables in Nodia DB',
         action: 'Open Nodia DB',
         details: [
           ['Interface', 'React, TypeScript, and Material UI'],
