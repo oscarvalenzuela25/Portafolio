@@ -227,7 +227,7 @@
     "platform": ["desktop", "mobile"],
     "externalLink": true,
     "urlRepository": "https://github.com/oscarvalenzuela25/Nodia/tree/development/nodia-db",
-    "image": "/nodia-db-editor.jpg"
+    "image": "/nodia-db-editor.webp"
   },
   {
     "id": 21,
@@ -243,6 +243,6 @@
     "platform": ["desktop", "mobile"],
     "externalLink": true,
     "urlRepository": "https://github.com/oscarvalenzuela25/Nodia",
-    "image": "/nodia-demo.jpg"
+    "image": "/nodia-demo-home.webp"
   }
 ]

@@ -23,7 +23,21 @@ const highlights = [
     <a class="portfolio-skip" href="#catalogo" data-en-text={english.skip}>{copy.skip}</a>
     <header class="portfolio-header">
       <div class="portfolio-shell portfolio-header-inner">
-        <a class="portfolio-wordmark" href="/" data-en-href={`/${portfolioLanguageQuery('en')}`} aria-label={copy.home} data-en-label={english.home}>Oscar Valenzuela</a>
+        <div class="portfolio-header-identity">
+          <a
+            class="portfolio-home-link"
+            href="https://nodia-tools.cv/"
+            aria-label={copy.nodiaHome}
+            data-en-label={english.nodiaHome}
+            title={copy.nodiaHome}
+            data-en-title={english.nodiaHome}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" width="24" height="24">
+              <path d="m12 5.69 5 4.5V18h-2v-6H9v6H7v-7.81zM12 3 2 12h3v8h6v-6h2v6h6v-8h3z" />
+            </svg>
+          </a>
+          <a class="portfolio-wordmark" href="/" data-en-href={`/${portfolioLanguageQuery('en')}`} aria-label={copy.home} data-en-label={english.home}>Oscar Valenzuela</a>
+        </div>
         <nav class="portfolio-nav" aria-label={copy.navigation} data-en-label={english.navigation}>
           <a href="#casos" data-en-text={english.cases}>{copy.cases}</a>
           <a href="#catalogo" data-en-text={english.projects}>{copy.projects}</a>
@@ -141,6 +155,7 @@ const highlights = [
           'data-en-placeholder': 'placeholder',
           'data-en-empty-message': 'data-empty-message',
           'data-en-href': 'href',
+          'data-en-title': 'title',
         };
 
         for (const [source, target] of Object.entries(attributes)) {
