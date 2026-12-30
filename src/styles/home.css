@@ -86,6 +86,28 @@
   min-height: 4.125rem;
 }
 
+.portfolio-header-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  min-width: 0;
+}
+
+.portfolio-home-link {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+.portfolio-home-link:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
 .portfolio-wordmark {
   color: var(--foreground);
   font-size: clamp(0.95rem, 2vw, 1.125rem);
@@ -373,6 +395,16 @@
 
   .portfolio-wordmark {
     overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 400px) {
+  .portfolio-header-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-nav {
+    grid-row: auto;
   }
 }
 
